@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Privacy Policy | Vibrant Decor"
+  description="Privacy policy explaining how Vibrant Decor handles WhatsApp enquiries, guided enquiry form inputs, and optional website analytics."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Privacy Policy', url: '/privacy-policy' },
+  ]}
+>
+  <section class="section section--linen">
+    <div class="container policy-wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Privacy Policy</span>
+      </nav>
+      <span class="eyebrow">Data &amp; Transparency</span>
+      <h1>Privacy Policy</h1>
+      <p class="lead">Effective Date: December 2, 2026</p>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container policy-body">
+      <h2>1. Who We Are</h2>
+      <p>
+        {SITE.name} is an online-first curtains and window-blinds consultation business serving Malappuram, Kozhikode, and Wayanad in Kerala, India. Customers connect with us primarily via WhatsApp ({SITE.whatsappDisplay}) and Instagram ({SITE.instagramHandle}).
+      </p>
+
+      <h2>2. How Our Enquiry Form Works</h2>
+      <p>
+        Our website enquiry form does not transmit or store your form entries in a third-party marketing database. When you submit the form on your device, your browser validates your input and composes a pre-filled message that opens directly in WhatsApp so you remain in full control before tapping send.
+      </p>
+
+      <h2>3. Information Shared Directly via WhatsApp or Instagram</h2>
+      <p>
+        When you message {SITE.name} on WhatsApp or Instagram, we use the name, locality, window photos, and contact details you voluntarily share strictly to arrange fabric swatch consultations, window measurements, custom fabrication, and installation. We do not sell, rent, or trade customer contact details to third parties.
+      </p>
+
+      <h2>4. Website Analytics &amp; Advertising Measurement</h2>
+      <p>
+        When configured by the site owner, this website may use privacy-conscious analytics and conversion measurement tools (such as Google Analytics 4 and Meta Pixel) solely to understand aggregate page visits and measure clicks on WhatsApp, enquiry, and Instagram links. These tools are only active when valid measurement identifiers are enabled.
+      </p>
+
+      <h2>5. Your Choices &amp; Deletion Requests</h2>
+      <p>
+        You may request deletion of any conversation records or appointment notes you shared with us at any time by messaging {SITE.whatsappDisplay} on WhatsApp or contacting {SITE.instagramHandle} on Instagram.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .policy-wrap h1 {
+    margin-top: 0.55rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .policy-body {
+    max-width: 780px;
+  }
+
+  .policy-body h2 {
+    font-size: 1.65rem;
+    margin-top: 2rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .policy-body h2:first-child {
+    margin-top: 0;
+  }
+
+  .policy-body p {
+    color: var(--ink-muted);
+    line-height: 1.75;
+  }
+</style>

@@ -1,0 +1,957 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InstagramShowcase from '../components/InstagramShowcase.astro';
+import BlindSystemIllustration from '../components/BlindSystemIllustration.astro';
+import { PRODUCT_CATEGORIES } from '../data/products';
+import { GALLERY_PHOTOS, GALLERY_VIDEOS } from '../data/gallery';
+import { REGION_GUIDES } from '../data/regions';
+import { CONFIRMED_SERVICES, SITE, buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from '../data/site';
+
+import heroMain from '../assets/images/curtains-double-height-gold-ochre.webp';
+import heroAccent from '../assets/images/zebra-blind-walnut-sunlit.webp';
+import featuredSlate from '../assets/images/curtains-slate-grey-sheer.webp';
+import featuredRoman from '../assets/images/roman-blind-ivory-linen.webp';
+
+const selectedGallery = GALLERY_PHOTOS.slice(0, 6);
+const featuredVideo = GALLERY_VIDEOS[0];
+
+const whyVibrant = [
+  {
+    title: '100% Online, Zero Showroom Friction',
+    text: 'Skip traffic and crowded stores. Evaluate real fabrics beside your own wall paint, tiles, and natural daylight.',
+  },
+  {
+    title: 'True Architectural Proportions',
+    text: 'From recessed ceiling-cove tracks to double-height staircase foyers and corner windows, every drop is measured on-site.',
+  },
+  {
+    title: 'Curated For Kerala Interiors',
+    text: 'Breathable daytime sheers, heat-softening blackout layers, and easy-care Zebra, Roller, Venetian, and Pleated Blinds.',
+  },
+  {
+    title: 'Direct WhatsApp Guidance',
+    text: 'Speak directly with our team on WhatsApp from initial enquiry through fabric selection, custom quotation, and installation.',
+  },
+];
+---
+
+<BaseLayout
+  title="Vibrant Decor | Transform Your Windows. Elevate Your Space."
+  description={SITE.description}
+  ogImage="/images/posters/curtains-double-layer-cove.webp"
+>
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">100% Online · Malappuram · Kozhikode · Wayanad</span>
+        <h1>Transform Your Windows. Elevate Your Space.</h1>
+        <p class="lead">
+          Custom Curtains, Roman Blinds, Roller Blinds, Zebra Blinds, Venetian Blinds, and Pleated Blinds—brought directly to your doorstep for natural-light swatch selection, exact measurement, and clean installation.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            href={buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp"
+            data-track="whatsapp_click"
+            data-track-label="hero_primary_whatsapp"
+          >
+            Book Doorstep Consultation
+          </a>
+          <a href="/products" class="btn btn--secondary">Explore Products</a>
+        </div>
+
+        <ul class="hero-meta" aria-label="Service highlights">
+          <li><strong>100% Online Studio</strong><span>No showroom queues</span></li>
+          <li><strong>6 Window Systems</strong><span>Blinds &amp; Custom Curtains</span></li>
+          <li><strong>WhatsApp Support</strong><span>{SITE.whatsappDisplay}</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-frame hero-frame--main">
+          <Image
+            src={heroMain}
+            alt="Full-height gold-ochre pleated curtains installed by Vibrant Decor in a modern double-height Kerala home"
+            widths={[480, 760, 1086]}
+            sizes="(max-width: 900px) 100vw, 480px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-frame hero-frame--inset">
+          <Image
+            src={heroAccent}
+            alt="Warm walnut Zebra Blind filtering golden afternoon sunlight inside a bespoke window alcove"
+            widths={[320, 520]}
+            sizes="(max-width: 900px) 45vw, 230px"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BRAND INTRODUCTION -->
+  <section class="section section--white">
+    <div class="container intro-grid">
+      <div>
+        <span class="eyebrow">About Vibrant Decor</span>
+        <h2>Styled Around How Daylight Actually Enters Your Home</h2>
+      </div>
+      <div class="intro-body">
+        <p class="lead">
+          Showroom spotlights deceive. A sheer curtain or walnut blind that looks neutral in a shop often shifts tone under warm cove LEDs or tropical afternoon glare at home.
+        </p>
+        <p class="lead">
+          As a <strong>100% online window-furnishings studio</strong> serving Malappuram, Kozhikode, and Wayanad, Vibrant Decor brings the curated sample experience directly to your living space—combining personal guidance on WhatsApp with precise site measurement and installation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FEATURED PRODUCTS -->
+  <section class="section section--linen">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Featured Products</span>
+        <h2>Signature Pairings From Recent Homes</h2>
+      </div>
+
+      <div class="featured-grid">
+        <div class="featured-card">
+          <div class="featured-card__img">
+            <Image
+              src={featuredSlate}
+              alt="Slate-grey blackout curtains layered with warm ivory sheer drapery under recessed ceiling lighting"
+              widths={[440, 720]}
+              sizes="(max-width: 860px) 100vw, 520px"
+              loading="lazy"
+            />
+          </div>
+          <div class="featured-card__copy">
+            <span class="chip">Bedroom &amp; Living Layering</span>
+            <h3>Dual-Track Blackout &amp; Sheer Curtains</h3>
+            <p>
+              Pair airy daytime sheers with tailored blackout side drapes on twin concealed ceiling tracks—giving you luminous privacy during the day and complete rest at night.
+            </p>
+            <div class="featured-card__links">
+              <a href="/products/curtains" class="btn btn--primary btn--sm">Explore Curtains</a>
+              <a
+                href={buildWhatsAppUrl('Hello Vibrant Decor, I am interested in Double-Layer Blackout & Sheer Curtains. Please share options.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+                data-track="product_enquiry"
+                data-track-label="featured_dual_track"
+              >
+                Enquire &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="featured-card">
+          <div class="featured-card__img">
+            <Image
+              src={featuredRoman}
+              alt="Ivory linen-weave Roman Blind fitted inside a warm wooden bedroom window frame"
+              widths={[440, 720]}
+              sizes="(max-width: 860px) 100vw, 520px"
+              loading="lazy"
+            />
+          </div>
+          <div class="featured-card__copy">
+            <span class="chip">Compact &amp; Recessed Windows</span>
+            <h3>Tailored Roman &amp; Woodgrain Zebra Blinds</h3>
+            <p>
+              Ideal for bedside windows, corner glazing, and dining alcoves where clean window lines matter—fitted flush inside wooden or masonry frames with crisp fold geometry.
+            </p>
+            <div class="featured-card__links">
+              <a href="/products/roman-blinds" class="btn btn--primary btn--sm">Explore Roman Blinds</a>
+              <a href="/products/zebra-blinds" class="text-link">Zebra Blinds &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. COMPLETE PRODUCT CATEGORIES -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Complete Product Categories</span>
+        <h2>Six Custom Window Covering Collections</h2>
+        <p class="lead">
+          Select any category to view features, benefits, suitable room applications, FAQs, and direct WhatsApp enquiry options.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        {
+          PRODUCT_CATEGORIES.map((cat) => (
+            <article class="card product-card">
+              <a href={`/products/${cat.slug}`} class="product-card__media">
+                {cat.images.length > 0 ? (
+                  <Image
+                    src={cat.images[0].src}
+                    alt={cat.images[0].alt}
+                    widths={[360, 580]}
+                    sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 370px"
+                    loading="lazy"
+                  />
+                ) : (
+                  <BlindSystemIllustration kind={cat.diagramKind || 'roller'} compact />
+                )}
+              </a>
+              <div class="product-card__body">
+                <span class="product-card__eyebrow">{cat.eyebrow}</span>
+                <h3>
+                  <a href={`/products/${cat.slug}`}>{cat.name}</a>
+                </h3>
+                <p class="product-card__summary">{cat.summary}</p>
+                <div class="product-card__footer">
+                  <a
+                    href={buildWhatsAppUrl(cat.whatsappMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--whatsapp btn--sm"
+                    data-track="product_enquiry"
+                    data-track-label={`home_card_${cat.slug}`}
+                  >
+                    WhatsApp
+                  </a>
+                  <a href={`/products/${cat.slug}`} class="text-link">
+                    View {cat.name} &rarr;
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WHY CHOOSE VIBRANT DECOR -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Why Choose Vibrant Decor</span>
+        <h2>Craftsmanship Without Showroom Friction</h2>
+        <p class="lead">
+          Every project is handled personally from your first WhatsApp message to final installation across Malappuram, Kozhikode, and Wayanad.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        {
+          whyVibrant.map((item, index) => (
+            <div class="why-card">
+              <span class="why-card__num">0{index + 1}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. OUR SERVICES -->
+  <section class="section section--linen">
+    <div class="container">
+      <div class="gallery-head">
+        <div class="section-header" style="margin-bottom:0;">
+          <span class="eyebrow">Our Services</span>
+          <h2>Personal Consultation &amp; Tailored Guidance</h2>
+          <p class="lead">
+            Clear support at every step—from matching your interior palette to preparing accurate custom quotations.
+          </p>
+        </div>
+        <a href="/services" class="btn btn--secondary">Explore All Services</a>
+      </div>
+
+      <div class="services-row">
+        {
+          CONFIRMED_SERVICES.map((svc, idx) => (
+            <div class="svc-card">
+              <span class="svc-card__num">0{idx + 1}</span>
+              <h3>{svc.title}</h3>
+              <p>{svc.summary}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 & 8. OUR WORK & PROJECT GALLERY -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="gallery-head">
+        <div class="section-header" style="margin-bottom:0;">
+          <span class="eyebrow">Our Work &amp; Project Gallery</span>
+          <h2>Real Installations Inside Kerala Homes</h2>
+          <p class="lead">
+            Authentic photographs and installation walkthrough reels from Vibrant Decor projects—never stock imagery.
+          </p>
+        </div>
+        <a href="/gallery" class="btn btn--secondary">Open Full Gallery &amp; Lightbox</a>
+      </div>
+
+      <div class="home-gallery-layout">
+        <div class="home-gallery-photos">
+          {
+            selectedGallery.map((item) => (
+              <a href="/gallery" class="home-photo-tile">
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  widths={[320, 520]}
+                  sizes="(max-width: 640px) 50vw, 260px"
+                  loading="lazy"
+                />
+                <div class="home-photo-tile__cap">
+                  <span>{item.categoryLabel}</span>
+                  <strong>{item.title}</strong>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+
+        <aside class="home-reel-card card">
+          <div class="home-reel-card__video">
+            <video
+              controls
+              playsinline
+              preload="none"
+              poster={featuredVideo.posterSrc}
+              aria-label={featuredVideo.title}
+            >
+              <source src={featuredVideo.videoSrc} type="video/mp4" />
+            </video>
+          </div>
+          <div class="home-reel-card__body">
+            <span class="chip">Installation Reel · {featuredVideo.duration}</span>
+            <h3>{featuredVideo.title}</h3>
+            <p>{featuredVideo.description}</p>
+            <a
+              href={buildWhatsAppUrl(featuredVideo.whatsappText)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--whatsapp btn--sm"
+              data-track="whatsapp_click"
+              data-track-label="home_reel_whatsapp"
+            >
+              Enquire About This Setup
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGIONAL COVERAGE -->
+  <section class="section section--linen">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Local Service Coverage</span>
+        <h2>Curtains &amp; Blinds Across Malappuram, Kozhikode &amp; Wayanad</h2>
+        <p class="lead">
+          Dedicated regional guides tailored to the climate, light exposure, and home architecture of each district.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        {
+          REGION_GUIDES.map((r) => (
+            <article class="card region-card">
+              <div class="region-card__body">
+                <span class="eyebrow">{r.name}, Kerala</span>
+                <h3>Curtains &amp; Blinds in {r.name}</h3>
+                <p>{r.heroSummary}</p>
+                <div class="region-card__towns">
+                  {r.townsCovered.slice(0, 4).map((t) => <span class="chip">{t}</span>)}
+                </div>
+                <div class="region-card__actions">
+                  <a href={`/${r.slug}`} class="btn btn--primary btn--sm">
+                    {r.name} Guide &rarr;
+                  </a>
+                  <a
+                    href={buildWhatsAppUrl(r.whatsappMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-link"
+                    data-track="whatsapp_click"
+                    data-track-label={`home_region_${r.slug}`}
+                  >
+                    Book Visit
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CUSTOMER SUPPORT -->
+  <section class="section section--white">
+    <div class="container support-box">
+      <div>
+        <span class="eyebrow">Customer Support</span>
+        <h2>Direct Assistance, Built Around WhatsApp &amp; Instagram</h2>
+        <p class="lead">
+          Have window dimensions, room photos, or questions about curtain tracks, blackout fabrics, or blind cleaning? Reach our team directly with no call-centre delays.
+        </p>
+      </div>
+      <div class="support-actions">
+        <a
+          href={buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--whatsapp"
+          data-track="whatsapp_click"
+          data-track-label="home_support_whatsapp"
+        >
+          WhatsApp Support ({SITE.whatsappDisplay})
+        </a>
+        <a href="/contact" class="btn btn--secondary">Contact Form &amp; FAQs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. INSTAGRAM INTEGRATION -->
+  <InstagramShowcase />
+
+  <!-- 11. WHATSAPP ENQUIRY SECTION -->
+  <section class="section section--dark final-cta">
+    <div class="container final-cta__inner">
+      <span class="eyebrow">Ready to Elevate Your Windows?</span>
+      <h2>Book Your Home Sample Visit on WhatsApp</h2>
+      <p class="lead">
+        Message {SITE.whatsappDisplay} with your district in Malappuram, Kozhikode, or Wayanad. We bring fabric and blind samples right to your home.
+      </p>
+      <div class="final-cta__buttons">
+        <a
+          href={buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--whatsapp"
+          data-track="whatsapp_click"
+          data-track-label="home_bottom_whatsapp"
+        >
+          Message on WhatsApp Now
+        </a>
+        <a href="/contact" class="btn btn--ghost-light">Use Guided Enquiry Form</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(2.5rem, 5.5vw, 4.75rem);
+    background: linear-gradient(180deg, var(--bg-ivory) 0%, var(--bg-linen) 100%);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4.5vw, 3.75rem);
+    align-items: center;
+  }
+
+  @media (min-width: 940px) {
+    .hero-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+  }
+
+  .hero-copy h1 {
+    margin-top: 0.7rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.85rem;
+  }
+
+  .hero-meta {
+    list-style: none;
+    padding: 1.4rem 0 0;
+    margin: 2.1rem 0 0;
+    border-top: 1px solid var(--border-hairline);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  @media (max-width: 540px) {
+    .hero-meta {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+  }
+
+  .hero-meta li strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--ink-charcoal);
+  }
+
+  .hero-meta li span {
+    font-size: 0.82rem;
+    color: var(--ink-subtle);
+  }
+
+  .hero-visual {
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+
+  .hero-frame {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-hairline);
+    box-shadow: var(--shadow-soft);
+    background-color: var(--bg-sand);
+  }
+
+  .hero-frame--main {
+    width: 86%;
+    margin-left: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .hero-frame--main img,
+  .hero-frame--inset img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-frame--inset {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 44%;
+    aspect-ratio: 9 / 14;
+    border: 4px solid var(--bg-ivory);
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem 3rem;
+    align-items: start;
+  }
+
+  @media (min-width: 860px) {
+    .intro-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+  }
+
+  .intro-grid h2 {
+    margin-top: 0.55rem;
+  }
+
+  .intro-body p + p {
+    margin-top: 1rem;
+  }
+
+  .product-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card__media {
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background-color: var(--bg-linen);
+  }
+
+  .product-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .product-card:hover .product-card__media img {
+    transform: scale(1.04);
+  }
+
+  .product-card__body {
+    padding: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .product-card__eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-ochre-dark);
+  }
+
+  .product-card__body h3 {
+    margin-top: 0.35rem;
+    margin-bottom: 0.55rem;
+    font-size: 1.55rem;
+  }
+
+  .product-card__summary {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    margin-bottom: 1.2rem;
+    flex: 1;
+  }
+
+  .product-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .text-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-charcoal);
+  }
+
+  .text-link:hover {
+    color: var(--accent-ochre-dark);
+    text-decoration: underline;
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  @media (min-width: 860px) {
+    .featured-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .featured-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  @media (min-width: 540px) {
+    .featured-card {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+  }
+
+  .featured-card__img {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+
+  .featured-card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .featured-card__copy {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .featured-card__copy p {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+
+  .featured-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 0.25rem;
+  }
+
+  .why-card {
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-charcoal-soft);
+    border: 1px solid rgba(250, 247, 242, 0.1);
+  }
+
+  .why-card__num {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: #d4b078;
+    margin-bottom: 0.6rem;
+  }
+
+  .why-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.5rem;
+    color: var(--ink-on-dark);
+  }
+
+  .why-card p {
+    font-size: 0.91rem;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .services-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  @media (min-width: 640px) {
+    .services-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1060px) {
+    .services-row {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .svc-card {
+    padding: 1.35rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .svc-card__num {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--accent-ochre-dark);
+    margin-bottom: 0.45rem;
+  }
+
+  .svc-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .svc-card p {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+  }
+
+  .gallery-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .home-gallery-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 980px) {
+    .home-gallery-layout {
+      grid-template-columns: 1.4fr 0.65fr;
+    }
+  }
+
+  .home-gallery-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.95rem;
+  }
+
+  @media (min-width: 640px) {
+    .home-gallery-photos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .home-photo-tile {
+    display: block;
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-hairline);
+    aspect-ratio: 3 / 4;
+    background-color: var(--bg-linen);
+  }
+
+  .home-photo-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .home-photo-tile:hover img {
+    transform: scale(1.04);
+  }
+
+  .home-photo-tile__cap {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    padding: 1.8rem 0.85rem 0.75rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(20, 19, 18, 0.84) 100%);
+    color: #faf7f2;
+  }
+
+  .home-photo-tile__cap span {
+    display: block;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #e4c490;
+  }
+
+  .home-photo-tile__cap strong {
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .home-reel-card:hover {
+    transform: none;
+  }
+
+  .home-reel-card__video {
+    background-color: #141312;
+  }
+
+  .home-reel-card__video video {
+    width: 100%;
+    aspect-ratio: 9 / 14;
+    object-fit: cover;
+  }
+
+  .home-reel-card__body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .home-reel-card__body p {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.35rem;
+  }
+
+  .region-card__body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+  }
+
+  .region-card__body p {
+    font-size: 0.91rem;
+    color: var(--ink-muted);
+    flex: 1;
+  }
+
+  .region-card__towns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .region-card__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .support-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .support-box h2 {
+    margin-top: 0.45rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .support-box .lead {
+    max-width: 620px;
+  }
+
+  .support-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .final-cta__inner {
+    text-align: center;
+    max-width: 720px;
+  }
+
+  .final-cta__inner h2 {
+    margin-top: 0.55rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .final-cta__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 1.8rem;
+  }
+</style>

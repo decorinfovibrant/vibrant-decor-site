@@ -1,0 +1,2 @@
+# Redirect www to canonical apex domain on Cloudflare Pages
+https://www.vibrantdecor.online/* https://vibrantdecor.online/:splat 301!

@@ -1,0 +1,351 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { PRODUCT_CATEGORIES } from '../data/products';
+import { REGION_LINKS, SITE, buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from '../data/site';
+
+const supportFaqs = [
+  {
+    question: 'Does Vibrant Decor have a physical showroom I need to visit?',
+    answer:
+      'No. Vibrant Decor operates 100% online. Instead of asking you to visit a store, we coordinate consultations on WhatsApp and bring curated fabric books and blind shade cards directly to your home across Malappuram, Kozhikode, and Wayanad.',
+  },
+  {
+    question: 'How do I request a quotation for curtains or blinds?',
+    answer:
+      'Send us a message on WhatsApp (+91 89435 85755) or submit the guided enquiry form on this page with your locality, room type, and window count. After reviewing samples and exact measurements, we share an itemised quote.',
+  },
+  {
+    question: 'Can I enquire about a specific blind or curtain style directly?',
+    answer:
+      'Yes. You can tap any product enquiry link below or visit the individual product page for Curtains, Roman Blinds, Roller Blinds, Zebra Blinds, Venetian Blinds, or Pleated Blinds to open WhatsApp with that product pre-filled.',
+  },
+  {
+    question: 'Which districts in Kerala do you serve?',
+    answer:
+      'We serve Malappuram, Kozhikode, and Wayanad districts through scheduled doorstep sample visits and installations.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: supportFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Customer Support & Contact | Vibrant Decor WhatsApp & Instagram"
+  description="Connect with Vibrant Decor on WhatsApp (+91 89435 85755) or Instagram (@vibrant__decor) for 100% online window-furnishing consultations, product enquiries, and support FAQs."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Contact', url: '/contact' },
+  ]}
+  extraSchema={faqSchema}
+>
+  <section class="section section--linen">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Contact</span>
+      </nav>
+      <span class="eyebrow">Customer Support · 100% Online</span>
+      <h1>Contact Vibrant Decor</h1>
+      <p class="lead" style="max-width:680px;margin-top:0.85rem;">
+        Reach our team directly on WhatsApp or Instagram, explore product-specific enquiries below, or complete the guided enquiry form to book your doorstep consultation.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container contact-grid">
+      <div class="contact-channels">
+        <div class="channel-card">
+          <span class="eyebrow">WhatsApp Support</span>
+          <h2>Direct WhatsApp Concierge</h2>
+          <p>
+            Share room photos, window dimensions, or questions about fabrics, customisation, and quotations directly with our team.
+          </p>
+          <p class="channel-handle">{SITE.whatsappDisplay}</p>
+          <a
+            href={buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp"
+            data-track="whatsapp_click"
+            data-track-label="contact_page_whatsapp"
+          >
+            Message on WhatsApp
+          </a>
+        </div>
+
+        <div class="channel-card">
+          <span class="eyebrow">Instagram Integration</span>
+          <h2>Follow &amp; DM on Instagram</h2>
+          <p>
+            Browse installation reels, send screenshots of curtains or blinds you like, and message us directly via Instagram.
+          </p>
+          <p class="channel-handle">{SITE.instagramHandle}</p>
+          <a
+            href={SITE.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--secondary"
+            data-track="instagram_click"
+            data-track-label="contact_page_instagram"
+          >
+            Open Instagram Profile
+          </a>
+        </div>
+
+        <div class="service-box">
+          <h3>Service Coverage (Online &amp; Doorstep Only)</h3>
+          <p>
+            No physical retail shop or showroom visit needed. We coordinate doorstep consultations across:
+          </p>
+          <div class="region-chips">
+            {REGION_LINKS.map((r) => (
+              <a href={r.href} class="chip">{r.label}, Kerala &rarr;</a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="card form-panel">
+        <span class="eyebrow">Contact Form</span>
+        <h2>Book a Doorstep Sample Visit</h2>
+        <p class="form-intro">
+          Complete the quick details below and we will open WhatsApp with your structured enquiry ready to send.
+        </p>
+        <EnquiryForm />
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT ENQUIRIES QUICK LAUNCHER -->
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:1.75rem;">
+        <span class="eyebrow">Product Enquiries</span>
+        <h2>Start a Product-Specific Enquiry on WhatsApp</h2>
+      </div>
+      <div class="quick-products">
+        {PRODUCT_CATEGORIES.map((p) => (
+          <div class="quick-prod-card">
+            <div>
+              <h3><a href={`/products/${p.slug}`}>{p.name}</a></h3>
+              <p>{p.shortTitle}</p>
+            </div>
+            <a
+              href={buildWhatsAppUrl(p.whatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--whatsapp btn--sm"
+              data-track="product_enquiry"
+              data-track-label={`contact_quick_${p.slug}`}
+            >
+              Enquire
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER SUPPORT FAQ -->
+  <section class="section section--white">
+    <div class="container faq-wrap">
+      <div class="section-header" style="margin-bottom:1.5rem;">
+        <span class="eyebrow">Frequently Asked Questions</span>
+        <h2>Support &amp; Consultation FAQs</h2>
+      </div>
+      <div class="faq-list">
+        {supportFaqs.map((faq) => (
+          <details class="faq-item">
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 {
+    margin-top: 0.55rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4vw, 3.25rem);
+    align-items: start;
+  }
+
+  @media (min-width: 920px) {
+    .contact-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+  }
+
+  .contact-channels {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .channel-card,
+  .service-box {
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .channel-card h2,
+  .service-box h3 {
+    margin-top: 0.35rem;
+    margin-bottom: 0.55rem;
+    font-size: 1.5rem;
+  }
+
+  .channel-card p,
+  .service-box p {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+
+  .channel-handle {
+    margin-block: 0.85rem 1rem !important;
+    font-weight: 700;
+    font-size: 1.05rem !important;
+    color: var(--ink-charcoal) !important;
+  }
+
+  .region-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .region-chips a:hover {
+    border-color: var(--accent-ochre);
+    color: var(--ink-charcoal);
+  }
+
+  .form-panel {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .form-panel:hover {
+    transform: none;
+  }
+
+  .form-panel h2 {
+    margin-top: 0.4rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .form-intro {
+    font-size: 0.93rem;
+    color: var(--ink-muted);
+    margin-bottom: 1.4rem;
+  }
+
+  .quick-products {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  @media (min-width: 640px) {
+    .quick-products {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 980px) {
+    .quick-products {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .quick-prod-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.05rem 1.2rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .quick-prod-card h3 {
+    font-size: 1.3rem;
+  }
+
+  .quick-prod-card h3 a:hover {
+    color: var(--accent-ochre-dark);
+    text-decoration: underline;
+  }
+
+  .quick-prod-card p {
+    font-size: 0.82rem;
+    color: var(--ink-subtle);
+  }
+
+  .faq-wrap {
+    max-width: 840px;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .faq-item {
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+  }
+
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.98rem;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .faq-item summary::after {
+    content: '+';
+    font-size: 1.25rem;
+    color: var(--accent-ochre-dark);
+  }
+
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+
+  .faq-item p {
+    margin-top: 0.75rem;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+</style>

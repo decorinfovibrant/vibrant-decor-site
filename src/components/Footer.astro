@@ -1,0 +1,202 @@
+---
+import { NAV_LINKS, REGION_LINKS, SITE, buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from '../data/site';
+import { PRODUCT_CATEGORIES } from '../data/products';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer section--dark">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <span class="footer-logo__name">{SITE.name}</span>
+        <span class="footer-logo__badge">100% Online · Doorstep Service</span>
+      </div>
+      <p class="footer-desc">
+        Custom curtains, roman blinds, roller blinds, zebra blinds, venetian blinds, and pleated blinds—curated, tailored, and installed across Malappuram, Kozhikode, and Wayanad.
+      </p>
+      <div class="footer-socials">
+        <a
+          href={buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--whatsapp btn--sm"
+          data-track="whatsapp_click"
+          data-track-label="footer_whatsapp"
+        >
+          WhatsApp {SITE.whatsappDisplay}
+        </a>
+        <a
+          href={SITE.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--ghost-light btn--sm"
+          data-track="instagram_click"
+          data-track-label="footer_instagram"
+        >
+          Instagram {SITE.instagramHandle}
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3>Explore</h3>
+      <ul>
+        {NAV_LINKS.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+        <li><a href="/privacy-policy">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Products</h3>
+      <ul>
+        {PRODUCT_CATEGORIES.map((p) => (
+          <li><a href={`/products/${p.slug}`}>{p.name}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Service Regions</h3>
+      <ul>
+        {REGION_LINKS.map((r) => (
+          <li><a href={r.href}>Curtains &amp; Blinds in {r.label}</a></li>
+        ))}
+      </ul>
+      <p class="footer-note">
+        100% online consultation &amp; doorstep visits only—no physical showroom visit required.
+      </p>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {year} {SITE.name}. Serving Malappuram, Kozhikode &amp; Wayanad, Kerala.</p>
+    <p><a href="/privacy-policy">Privacy Policy</a></p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-top: clamp(3.25rem, 6vw, 4.75rem);
+    padding-bottom: 4.75rem;
+    border-top: 1px solid rgba(250, 247, 242, 0.1);
+  }
+
+  @media (min-width: 860px) {
+    .site-footer {
+      padding-bottom: 2.25rem;
+    }
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-bottom: 2.75rem;
+    border-bottom: 1px solid rgba(250, 247, 242, 0.12);
+  }
+
+  @media (min-width: 680px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 980px) {
+    .footer-grid {
+      grid-template-columns: 1.65fr 0.8fr 1fr 1fr;
+    }
+  }
+
+  .footer-logo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .footer-logo__name {
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    font-weight: 600;
+    color: var(--ink-on-dark);
+  }
+
+  .footer-logo__badge {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(212, 176, 120, 0.4);
+    color: #e4c490;
+  }
+
+  .footer-desc {
+    color: var(--ink-on-dark-muted);
+    font-size: 0.93rem;
+    max-width: 420px;
+    margin-bottom: 1.35rem;
+  }
+
+  .footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .footer-col h3 {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #d4b078;
+    margin-bottom: 1rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .footer-col a {
+    font-size: 0.92rem;
+    color: var(--ink-on-dark-muted);
+    transition: color var(--transition);
+  }
+
+  .footer-col a:hover {
+    color: var(--ink-on-dark);
+    text-decoration: underline;
+  }
+
+  .footer-note {
+    margin-top: 1rem;
+    font-size: 0.82rem;
+    color: #a99f91;
+    line-height: 1.5;
+  }
+
+  .footer-bottom {
+    padding-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.84rem;
+    color: #a99f91;
+  }
+
+  .footer-bottom a:hover {
+    color: var(--ink-on-dark);
+    text-decoration: underline;
+  }
+</style>

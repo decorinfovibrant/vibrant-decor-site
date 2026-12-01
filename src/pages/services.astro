@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONFIRMED_SERVICES, SITE, buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from '../data/site';
+
+const workflowSteps = [
+  {
+    step: '01',
+    title: 'Share Room Photos on WhatsApp',
+    detail: 'Send pictures or rough window sizes from Malappuram, Kozhikode, or Wayanad for instant consultation.',
+  },
+  {
+    step: '02',
+    title: 'Curated Selection & Swatches',
+    detail: 'Review blind mechanisms and curtain fabrics chosen specifically for your sunlight and wall colours.',
+  },
+  {
+    step: '03',
+    title: 'Customisation & Clear Quotation',
+    detail: 'Confirm exact sizing, pleat or track styles, and receive an itemised quote before fabrication starts.',
+  },
+  {
+    step: '04',
+    title: 'Precision Fitting & Handover',
+    detail: 'Clean, level mounting of ceiling tracks, cassettes, and tailored drapes.',
+  },
+];
+---
+
+<BaseLayout
+  title="Our Services | Consultation, Customisation & Quotations | Vibrant Decor"
+  description="Explore Vibrant Decor's 100% online window-furnishing services: product consultation, selection assistance, customisation, design guidance, and quotation assistance across Kerala."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services' },
+  ]}
+>
+  <section class="section section--linen">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Services</span>
+      </nav>
+      <span class="eyebrow">End-to-End Online Assistance</span>
+      <h1>Our Services</h1>
+      <p class="lead" style="max-width:680px;margin-top:0.85rem;">
+        Every window project is guided personally from initial fabric selection to custom tailoring and transparent quotation—designed for a smooth 100% online experience across Malappuram, Kozhikode, and Wayanad.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="services-grid">
+        {CONFIRMED_SERVICES.map((svc, idx) => (
+          <article class="service-card">
+            <span class="service-num">0{idx + 1}</span>
+            <h2>{svc.title}</h2>
+            <p>{svc.summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">How We Work</span>
+        <h2>From First Enquiry to Finished Installation</h2>
+      </div>
+      <div class="grid-4">
+        {workflowSteps.map((s) => (
+          <div class="step-card">
+            <span class="step-badge">{s.step}</span>
+            <h3>{s.title}</h3>
+            <p>{s.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container svc-cta">
+      <div>
+        <span class="eyebrow">Direct Assistance</span>
+        <h2>Need Help Choosing Between Curtains &amp; Blinds?</h2>
+        <p class="lead">Message us on WhatsApp at {SITE.whatsappDisplay} for personal product selection and quotation guidance.</p>
+      </div>
+      <a
+        href={buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--whatsapp"
+        data-track="whatsapp_click"
+        data-track-label="services_page_whatsapp"
+      >
+        Start Consultation on WhatsApp
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 {
+    margin-top: 0.55rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 680px) {
+    .services-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1020px) {
+    .services-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .service-card {
+    padding: 1.7rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .service-num {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 600;
+    color: var(--accent-ochre-dark);
+    margin-bottom: 0.55rem;
+  }
+
+  .service-card h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .service-card p {
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+  }
+
+  .step-card {
+    padding: 1.45rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--accent-ochre-soft);
+    color: var(--accent-ochre-dark);
+    font-weight: 700;
+    font-size: 0.86rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .step-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .step-card p {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+
+  .svc-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .svc-cta h2 {
+    margin-top: 0.45rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .svc-cta .lead {
+    max-width: 640px;
+  }
+</style>

@@ -1,0 +1,251 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  defaultRegion?: string;
+}
+
+const { defaultRegion = '' } = Astro.props;
+---
+
+<form class="enquiry-form" id="vibrant-enquiry-form" novalidate data-wa-base={SITE.whatsappBaseUrl}>
+  <!-- Honeypot spam trap -->
+  <div class="hp-field" aria-hidden="true">
+    <label for="website-url">Leave this field empty</label>
+    <input type="text" id="website-url" name="website" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="form-row">
+    <div class="field">
+      <label for="inq-name">Your Name <span aria-hidden="true">*</span></label>
+      <input
+        id="inq-name"
+        name="name"
+        type="text"
+        required
+        minlength="2"
+        maxlength="80"
+        placeholder="e.g., Fathima / Arun"
+        autocomplete="name"
+      />
+    </div>
+
+    <div class="field">
+      <label for="inq-district">District / Region <span aria-hidden="true">*</span></label>
+      <select id="inq-district" name="district" required>
+        <option value="" disabled selected={!defaultRegion}>Select your district</option>
+        <option value="Malappuram" selected={defaultRegion === 'Malappuram'}>Malappuram</option>
+        <option value="Kozhikode" selected={defaultRegion === 'Kozhikode'}>Kozhikode</option>
+        <option value="Wayanad" selected={defaultRegion === 'Wayanad'}>Wayanad</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="field">
+      <label for="inq-town">Town / Locality <span aria-hidden="true">*</span></label>
+      <input
+        id="inq-town"
+        name="town"
+        type="text"
+        required
+        minlength="2"
+        maxlength="80"
+        placeholder="e.g., Manjeri, Koduvally, Kalpetta"
+      />
+    </div>
+
+    <div class="field">
+      <label for="inq-category">Product Interest <span aria-hidden="true">*</span></label>
+      <select id="inq-category" name="category" required>
+        <option value="" disabled selected>Choose a product category</option>
+        <option value="Custom Curtains & Sheers">Custom Curtains &amp; Sheers</option>
+        <option value="Roman Blinds">Roman Blinds</option>
+        <option value="Zebra Blinds">Zebra Blinds</option>
+        <option value="Roller Blinds">Roller Blinds</option>
+        <option value="Venetian Blinds">Venetian Blinds</option>
+        <option value="Pleated Blinds">Pleated Blinds</option>
+        <option value="Full Home Curtains & Blinds">Full Home (Curtains + Blinds)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="inq-notes">Window Details or Preferred Time (Optional)</label>
+    <textarea
+      id="inq-notes"
+      name="notes"
+      rows="3"
+      maxlength="500"
+      placeholder="Mention approximate number of windows, room type (living room, bedroom, staircase), or preferred consultation day."
+    ></textarea>
+  </div>
+
+  <p class="form-error" id="enquiry-error" role="alert" hidden></p>
+  <p class="form-status" id="enquiry-status" role="status" hidden></p>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn--whatsapp">
+      Send Enquiry on WhatsApp
+    </button>
+    <span class="form-privacy-note">
+      No unnecessary data stored on our server—your message opens directly in WhatsApp ({SITE.whatsappDisplay}).
+    </span>
+  </div>
+</form>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('vibrant-enquiry-form');
+    if (!form) return;
+
+    const errorEl = document.getElementById('enquiry-error');
+    const statusEl = document.getElementById('enquiry-status');
+    const waBase = form.getAttribute('data-wa-base') || 'https://wa.me/918943585755';
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!errorEl || !statusEl) return;
+
+      errorEl.hidden = true;
+      statusEl.hidden = true;
+
+      const data = new FormData(form);
+      const honeypot = String(data.get('website') || '').trim();
+      if (honeypot.length > 0) {
+        return; // silent ignore for automated bots
+      }
+
+      const name = String(data.get('name') || '').trim();
+      const district = String(data.get('district') || '').trim();
+      const town = String(data.get('town') || '').trim();
+      const category = String(data.get('category') || '').trim();
+      const notes = String(data.get('notes') || '').trim();
+
+      if (name.length < 2 || !district || town.length < 2 || !category) {
+        errorEl.textContent = 'Please fill in your name, district, town/locality, and product interest.';
+        errorEl.hidden = false;
+        return;
+      }
+
+      const lines = [
+        `Hello Vibrant Decor, I would like to book a doorstep consultation.`,
+        `Name: ${name}`,
+        `Location: ${town}, ${district}`,
+        `Interest: ${category}`,
+      ];
+      if (notes) {
+        lines.push(`Details: ${notes}`);
+      }
+
+      const waUrl = `${waBase}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+      if (typeof window.vibrantTrack === 'function') {
+        window.vibrantTrack('contact_form_submit', {
+          category,
+          district,
+        });
+      }
+
+      statusEl.innerHTML = `Opening WhatsApp with your enquiry details. If it does not open automatically, <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;">tap here to open WhatsApp</a>.`;
+      statusEl.hidden = false;
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+  })();
+</script>
+
+<style>
+  .enquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 600px) {
+    .form-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .field label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink-charcoal);
+  }
+
+  .field label span {
+    color: var(--accent-ochre-dark);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 0.8rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-ivory);
+    font-size: 0.95rem;
+    transition: border-color var(--transition), background-color var(--transition);
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--accent-ochre);
+    background-color: var(--bg-white);
+  }
+
+  .form-error {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    background-color: #fdf1ef;
+    border: 1px solid #e0b4ae;
+    color: #842029;
+    font-size: 0.88rem;
+  }
+
+  .form-status {
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-sm);
+    background-color: #edf7f1;
+    border: 1px solid #b8dfca;
+    color: #14532d;
+    font-size: 0.9rem;
+  }
+
+  .form-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin-top: 0.25rem;
+  }
+
+  .form-privacy-note {
+    font-size: 0.8rem;
+    color: var(--ink-subtle);
+  }
+</style>

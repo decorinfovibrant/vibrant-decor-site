@@ -1,0 +1,153 @@
+---
+interface Props {
+  kind: 'roller' | 'venetian' | 'pleated';
+  compact?: boolean;
+}
+
+const { kind, compact = false } = Astro.props;
+
+const labels = {
+  roller: {
+    aria: 'Architectural diagram of a custom Roller Blind showing aluminium roller tube, sunscreen or blackout fabric sheet, bottom bar, and chain drive',
+    caption: 'Architectural System Illustration · Request live Roller Blind shade cards on WhatsApp',
+  },
+  venetian: {
+    aria: 'Architectural diagram of a custom Venetian Blind showing top headrail, tilting horizontal slats, lift cords, and tilt wand',
+    caption: 'Architectural System Illustration · Request live Venetian Blind slat samples on WhatsApp',
+  },
+  pleated: {
+    aria: 'Architectural diagram of a custom Pleated Blind showing slim headrail, crisp accordion-folded fabric pleats, and compact bottom rail',
+    caption: 'Architectural System Illustration · Request live Pleated Blind fabric swatches on WhatsApp',
+  },
+} as const;
+---
+
+<figure class={`blind-diagram ${compact ? 'blind-diagram--compact' : ''}`}>
+  <svg viewBox="0 0 420 460" role="img" aria-label={labels[kind].aria} xmlns="http://www.w3.org/2000/svg">
+    <rect width="420" height="460" fill="#F2ECE2" />
+    <!-- Window recess -->
+    <rect x="48" y="40" width="324" height="380" rx="6" fill="#FAF7F2" stroke="#CFC4B4" stroke-width="2" />
+    <rect x="72" y="64" width="276" height="332" fill="#E9EFEF" stroke="#D7CEBF" stroke-width="1.5" />
+    <line x1="210" y1="64" x2="210" y2="396" stroke="#D7CEBF" stroke-width="1.5" />
+    <line x1="72" y1="230" x2="348" y2="230" stroke="#D7CEBF" stroke-width="1.5" />
+
+    <!-- Soft sunbeams -->
+    <polygon points="100,110 185,396 140,396 80,175" fill="#FFFFFF" opacity="0.48" />
+    <polygon points="235,90 315,396 270,396 215,155" fill="#FFFFFF" opacity="0.4" />
+
+    {kind === 'roller' && (
+      <>
+        <rect x="64" y="54" width="292" height="22" rx="11" fill="#2A2825" />
+        <rect x="72" y="60" width="276" height="5" rx="2.5" fill="#5D5850" />
+        <rect x="72" y="76" width="276" height="218" fill="#D9CBB7" opacity="0.95" />
+        <g stroke="#B8A68E" stroke-width="0.8" opacity="0.55">
+          <line x1="72" y1="104" x2="348" y2="104" />
+          <line x1="72" y1="132" x2="348" y2="132" />
+          <line x1="72" y1="160" x2="348" y2="160" />
+          <line x1="72" y1="188" x2="348" y2="188" />
+          <line x1="72" y1="216" x2="348" y2="216" />
+          <line x1="72" y1="244" x2="348" y2="244" />
+          <line x1="72" y1="272" x2="348" y2="272" />
+        </g>
+        <rect x="70" y="294" width="280" height="10" rx="3" fill="#2A2825" />
+        <line x1="356" y1="72" x2="356" y2="335" stroke="#585249" stroke-width="2" stroke-dasharray="3 4" />
+        <rect x="351" y="330" width="10" height="18" rx="5" fill="#9C763E" />
+        <g font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#1E1D1B" font-weight="600">
+          <rect x="88" y="16" width="164" height="24" rx="12" fill="#FFFFFF" stroke="#CFC4B4" />
+          <text x="170" y="32" text-anchor="middle">Aluminium Roller Tube</text>
+          <rect x="116" y="170" width="188" height="26" rx="13" fill="#FAF7F2" stroke="#CFC4B4" />
+          <text x="210" y="187" text-anchor="middle">Sunscreen / Blackout Weave</text>
+          <rect x="122" y="318" width="176" height="24" rx="12" fill="#FFFFFF" stroke="#CFC4B4" />
+          <text x="210" y="334" text-anchor="middle">Weighted Bottom Rail</text>
+        </g>
+      </>
+    )}
+
+    {kind === 'venetian' && (
+      <>
+        <rect x="66" y="54" width="288" height="18" rx="3" fill="#2A2825" />
+        {/* Tilting horizontal slats */}
+        <g>
+          {Array.from({ length: 13 }).map((_, i) => {
+            const y = 84 + i * 18;
+            return (
+              <g>
+                <rect x="72" y={y} width="276" height="9" rx="1.5" fill="#9C763E" />
+                <line x1="72" y1={y + 2} x2="348" y2={y + 2} stroke="#C6A169" stroke-width="1.2" />
+              </g>
+            );
+          })}
+        </g>
+        {/* Vertical ladder tapes */}
+        <line x1="128" y1="72" x2="128" y2="314" stroke="#4D473F" stroke-width="1.5" />
+        <line x1="292" y1="72" x2="292" y2="314" stroke="#4D473F" stroke-width="1.5" />
+        <rect x="70" y="314" width="280" height="10" rx="3" fill="#2A2825" />
+        {/* Tilt wand */}
+        <line x1="84" y1="72" x2="84" y2="275" stroke="#FAF7F2" stroke-width="3.5" />
+        <line x1="84" y1="72" x2="84" y2="275" stroke="#585249" stroke-width="1.5" />
+        <g font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#1E1D1B" font-weight="600">
+          <rect x="108" y="16" width="154" height="24" rx="12" fill="#FFFFFF" stroke="#CFC4B4" />
+          <text x="185" y="32" text-anchor="middle">Venetian Headrail</text>
+          <rect x="118" y="182" width="184" height="26" rx="13" fill="#FAF7F2" stroke="#CFC4B4" />
+          <text x="210" y="199" text-anchor="middle">Directional Tilting Slats</text>
+          <rect x="130" y="336" width="160" height="24" rx="12" fill="#FFFFFF" stroke="#CFC4B4" />
+          <text x="210" y="352" text-anchor="middle">Precision Tilt &amp; Lift</text>
+        </g>
+      </>
+    )}
+
+    {kind === 'pleated' && (
+      <>
+        <rect x="68" y="56" width="284" height="14" rx="3" fill="#2A2825" />
+        {/* Accordion pleats alternating shaded bands */}
+        <g>
+          {Array.from({ length: 14 }).map((_, i) => {
+            const y = 70 + i * 16;
+            const fill = i % 2 === 0 ? '#E5DAC8' : '#CEBEA7';
+            return <rect x="72" y={y} width="276" height="16" fill={fill} stroke="#B7A48C" stroke-width="0.7" />;
+          })}
+        </g>
+        <line x1="138" y1="70" x2="138" y2="294" stroke="#6E675D" stroke-width="1" stroke-dasharray="4 4" />
+        <line x1="282" y1="70" x2="282" y2="294" stroke="#6E675D" stroke-width="1" stroke-dasharray="4 4" />
+        <rect x="70" y="294" width="280" height="9" rx="3" fill="#2A2825" />
+        <g font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#1E1D1B" font-weight="600">
+          <rect x="108" y="16" width="166" height="24" rx="12" fill="#FFFFFF" stroke="#CFC4B4" />
+          <text x="191" y="32" text-anchor="middle">Slim Recess Headrail</text>
+          <rect x="114" y="170" width="192" height="26" rx="13" fill="#FAF7F2" stroke="#CFC4B4" />
+          <text x="210" y="187" text-anchor="middle">Accordion-Pleated Textile</text>
+          <rect x="114" y="318" width="192" height="24" rx="12" fill="#FFFFFF" stroke="#CFC4B4" />
+          <text x="210" y="334" text-anchor="middle">Ultra-Slim Top Stack Height</text>
+        </g>
+      </>
+    )}
+  </svg>
+  <figcaption class="blind-diagram__caption">{labels[kind].caption}</figcaption>
+</figure>
+
+<style>
+  .blind-diagram {
+    margin: 0;
+    background-color: var(--bg-linen);
+    position: relative;
+  }
+
+  .blind-diagram svg {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 420 / 460;
+  }
+
+  .blind-diagram--compact svg {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .blind-diagram__caption {
+    padding: 0.65rem 1rem;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    background-color: rgba(250, 247, 242, 0.92);
+    border-top: 1px solid var(--border-hairline);
+    text-align: center;
+  }
+</style>

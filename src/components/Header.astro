@@ -1,0 +1,549 @@
+---
+import { NAV_LINKS, SITE, buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from '../data/site';
+import { PRODUCT_CATEGORIES } from '../data/products';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const normalize = (path: string) => (path === '/' ? '/' : path.replace(/\/+$/, ''));
+const activePath = normalize(currentPath);
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand" aria-label={`${SITE.name} home`}>
+      <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#1E1D1B" />
+        <path d="M16 17L30.2 48H33.8L48 17H42.2L32 40.3L21.8 17H16Z" fill="#FAF7F2" />
+        <path d="M37 22C41.5 16.5 47.5 15 50 15.5C49 20.5 45.5 25.5 39.5 27.5L37 22Z" fill="#B5894A" />
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">Vibrant Decor</span>
+        <span class="brand__sub">Curtains &amp; Blinds · Kerala</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      {
+        NAV_LINKS.map((item) => {
+          const itemPath = normalize(item.href);
+          const isActive =
+            activePath === itemPath ||
+            (item.href === '/products' && activePath.startsWith('/products/'));
+
+          if ('hasDropdown' in item && item.hasDropdown) {
+            return (
+              <div class="nav-dropdown" id="products-nav-dropdown">
+                <div class="nav-dropdown__trigger">
+                  <a
+                    href={item.href}
+                    class={`nav-link ${isActive ? 'is-active' : ''}`}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                  <button
+                    type="button"
+                    class="dropdown-chevron"
+                    aria-expanded="false"
+                    aria-controls="products-dropdown-menu"
+                    aria-label="Toggle product categories menu"
+                    id="products-dropdown-btn"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="dropdown-panel" id="products-dropdown-menu" hidden>
+                  <a href="/products" class="dropdown-item dropdown-item--all">
+                    <strong>All Collections</strong>
+                    <span>Compare all 6 window systems</span>
+                  </a>
+                  <div class="dropdown-divider" role="separator"></div>
+                  {PRODUCT_CATEGORIES.map((p) => (
+                    <a
+                      href={`/products/${p.slug}`}
+                      class={`dropdown-item ${activePath === `/products/${p.slug}` ? 'is-active' : ''}`}
+                    >
+                      <strong>{p.name}</strong>
+                      <span>{p.shortTitle}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            );
+          }
+
+          return (
+            <a
+              href={item.href}
+              class={`nav-link ${isActive ? 'is-active' : ''}`}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="header-actions">
+      <a
+        href={SITE.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="icon-btn"
+        aria-label="Vibrant Decor on Instagram"
+        data-track="instagram_click"
+        data-track-label="header_instagram"
+      >
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+        </svg>
+      </a>
+
+      <a
+        href={buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--whatsapp btn--sm header-cta"
+        data-track="whatsapp_click"
+        data-track-label="header_book_consultation"
+      >
+        Book Consultation
+      </a>
+
+      <button
+        type="button"
+        class="mobile-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open navigation menu"
+        id="mobile-menu-toggle"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="container mobile-menu__inner">
+      <nav aria-label="Mobile navigation">
+        {
+          NAV_LINKS.map((item) => {
+            const isActive = activePath === normalize(item.href);
+            return (
+              <a
+                href={item.href}
+                class={`mobile-link ${isActive ? 'is-active' : ''}`}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <div class="mobile-menu__group">
+        <span class="mobile-menu__label">Product Categories</span>
+        <div class="mobile-menu__chips">
+          {PRODUCT_CATEGORIES.map((p) => (
+            <a href={`/products/${p.slug}`} class="chip">{p.name}</a>
+          ))}
+        </div>
+      </div>
+
+      <div class="mobile-menu__group">
+        <span class="mobile-menu__label">Service Regions</span>
+        <div class="mobile-menu__chips">
+          <a href="/malappuram" class="chip">Malappuram</a>
+          <a href="/kozhikode" class="chip">Kozhikode</a>
+          <a href="/wayanad" class="chip">Wayanad</a>
+        </div>
+      </div>
+
+      <div class="mobile-menu__actions">
+        <a
+          href={buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--whatsapp"
+          data-track="whatsapp_click"
+          data-track-label="mobile_menu_whatsapp"
+        >
+          Chat on WhatsApp ({SITE.whatsappDisplay})
+        </a>
+        <a
+          href={SITE.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--secondary"
+          data-track="instagram_click"
+          data-track-label="mobile_menu_instagram"
+        >
+          Follow {SITE.instagramHandle}
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    if (toggle && menu) {
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        toggle.setAttribute('aria-label', expanded ? 'Open navigation menu' : 'Close navigation menu');
+        menu.hidden = expanded;
+      });
+    }
+
+    const dropdownWrap = document.getElementById('products-nav-dropdown');
+    const dropdownBtn = document.getElementById('products-dropdown-btn');
+    const dropdownPanel = document.getElementById('products-dropdown-menu');
+    if (dropdownWrap && dropdownBtn && dropdownPanel) {
+      let clickOpen = false;
+      let hoverOpen = false;
+
+      const syncState = () => {
+        const isOpen = clickOpen || hoverOpen;
+        dropdownBtn.setAttribute('aria-expanded', String(isOpen));
+        dropdownPanel.hidden = !isOpen;
+      };
+
+      dropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        clickOpen = !clickOpen;
+        hoverOpen = false;
+        syncState();
+      });
+
+      dropdownWrap.addEventListener('mouseenter', () => {
+        hoverOpen = true;
+        syncState();
+      });
+
+      dropdownWrap.addEventListener('mouseleave', () => {
+        hoverOpen = false;
+        syncState();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (e.target instanceof Node && !dropdownWrap.contains(e.target)) {
+          clickOpen = false;
+          hoverOpen = false;
+          syncState();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          clickOpen = false;
+          hoverOpen = false;
+          syncState();
+        }
+      });
+    }
+  })();
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: rgba(250, 247, 242, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 72px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.72rem;
+    flex-shrink: 0;
+  }
+
+  .brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .brand__name {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ink-charcoal);
+  }
+
+  .brand__sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-subtle);
+  }
+
+  .desktop-nav {
+    display: none;
+    align-items: center;
+    gap: 1.45rem;
+  }
+
+  .nav-link {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    padding-block: 0.35rem;
+    position: relative;
+    transition: color var(--transition);
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    background-color: var(--accent-ochre);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--transition);
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--ink-charcoal);
+  }
+
+  .nav-link.is-active::after,
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-dropdown {
+    position: relative;
+  }
+
+  .nav-dropdown__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .dropdown-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: background-color var(--transition), transform var(--transition);
+  }
+
+  .dropdown-chevron:hover {
+    background-color: var(--bg-linen);
+    color: var(--ink-charcoal);
+  }
+
+  .dropdown-chevron[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+
+  .dropdown-panel {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    width: 280px;
+    padding: 0.55rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-hairline);
+    box-shadow: var(--shadow-soft);
+    z-index: 70;
+  }
+
+  .dropdown-divider {
+    height: 1px;
+    margin: 0.35rem 0.5rem;
+    background-color: var(--border-hairline);
+  }
+
+  .dropdown-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition);
+  }
+
+  .dropdown-item:hover,
+  .dropdown-item.is-active {
+    background-color: var(--bg-ivory);
+  }
+
+  .dropdown-item strong {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-charcoal);
+  }
+
+  .dropdown-item span {
+    font-size: 0.76rem;
+    color: var(--ink-subtle);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border-hairline);
+    color: var(--ink-charcoal);
+    background: var(--bg-white);
+    transition: border-color var(--transition), transform var(--transition);
+  }
+
+  .icon-btn:hover {
+    border-color: var(--ink-charcoal);
+    transform: translateY(-1px);
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-white);
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .mobile-toggle span {
+    width: 18px;
+    height: 1.5px;
+    background-color: var(--ink-charcoal);
+    transition: transform var(--transition);
+  }
+
+  .mobile-toggle[aria-expanded='true'] span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+
+  .mobile-toggle[aria-expanded='true'] span:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+
+  .mobile-menu {
+    border-top: 1px solid var(--border-hairline);
+    background-color: var(--bg-ivory);
+    padding-block: 1.25rem 1.85rem;
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+  }
+
+  .mobile-menu__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .mobile-menu nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .mobile-link {
+    padding: 0.6rem 0;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-hairline);
+    color: var(--ink-charcoal);
+  }
+
+  .mobile-link.is-active {
+    color: var(--accent-ochre-dark);
+  }
+
+  .mobile-menu__label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-subtle);
+    margin-bottom: 0.5rem;
+  }
+
+  .mobile-menu__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .mobile-menu__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  @media (min-width: 940px) {
+    .desktop-nav {
+      display: flex;
+    }
+    .header-cta {
+      display: inline-flex;
+    }
+    .mobile-toggle,
+    .mobile-menu {
+      display: none !important;
+    }
+  }
+</style>

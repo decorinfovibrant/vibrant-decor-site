@@ -1,0 +1,561 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlindSystemIllustration from '../../components/BlindSystemIllustration.astro';
+import {
+  PRODUCT_CATEGORIES,
+  getRelatedProducts,
+  type ProductCategory,
+} from '../../data/products';
+import { buildWhatsAppUrl, SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return PRODUCT_CATEGORIES.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: ProductCategory;
+}
+
+const { product } = Astro.props;
+const related = getRelatedProducts(product);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: product.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+
+const serviceProductSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name,
+  description: product.description,
+  brand: {
+    '@type': 'Brand',
+    name: SITE.name,
+  },
+  areaServed: ['Malappuram', 'Kozhikode', 'Wayanad'],
+};
+---
+
+<BaseLayout
+  title={product.seoTitle}
+  description={product.seoDescription}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Products', url: '/products' },
+    { name: product.name, url: `/products/${product.slug}` },
+  ]}
+  extraSchema={[faqSchema, serviceProductSchema]}
+>
+  <!-- PRODUCT HERO -->
+  <section class="section section--linen">
+    <div class="container product-hero">
+      <div class="product-hero__copy">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/products">Products</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{product.name}</span>
+        </nav>
+
+        <span class="eyebrow">{product.eyebrow}</span>
+        <h1>{product.name}</h1>
+        <p class="lead">{product.description}</p>
+
+        <div class="info-box">
+          <strong>Light &amp; Privacy Profile:</strong>
+          <span>{product.lightControl}</span>
+        </div>
+
+        <div class="product-hero__actions">
+          <a
+            href={buildWhatsAppUrl(product.whatsappMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp"
+            data-track="product_enquiry"
+            data-track-label={`product_detail_${product.slug}`}
+          >
+            Enquire About {product.name} on WhatsApp
+          </a>
+          <a href="/contact" class="btn btn--secondary">Book Doorstep Sample Visit</a>
+        </div>
+      </div>
+
+      <div class="product-hero__media">
+        {product.images.length > 0 ? (
+          <div class="media-stage" data-gallery-stage>
+            <div class="media-stage__main">
+              {product.images.map((img, i) => (
+                <figure class={`stage-slide ${i === 0 ? 'is-active' : ''}`} data-slide-index={i}>
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    widths={[480, 780]}
+                    sizes="(max-width: 920px) 100vw, 520px"
+                    loading="eager"
+                  />
+                  <figcaption>{img.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+            {product.images.length > 1 && (
+              <div class="media-stage__thumbs" role="group" aria-label={`View more ${product.name} photos`}>
+                {product.images.map((img, i) => (
+                  <button
+                    type="button"
+                    class={`stage-thumb ${i === 0 ? 'is-active' : ''}`}
+                    data-thumb-index={i}
+                    aria-label={`Show image ${i + 1}: ${img.caption}`}
+                    aria-pressed={i === 0 ? 'true' : 'false'}
+                  >
+                    <Image
+                      src={img.src}
+                      alt=""
+                      widths={[160, 240]}
+                      sizes="100px"
+                      loading="lazy"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : (
+          <div class="diagram-stage">
+            <BlindSystemIllustration kind={product.diagramKind || 'roller'} />
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES, BENEFITS & APPLICATIONS -->
+  <section class="section section--white">
+    <div class="container detail-columns">
+      <div class="detail-panel">
+        <span class="eyebrow">Craft &amp; Specification</span>
+        <h2>Key Features</h2>
+        <ul class="check-list">
+          {product.highlights.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="detail-panel">
+        <span class="eyebrow">Everyday Living</span>
+        <h2>Benefits for Your Home</h2>
+        <ul class="check-list">
+          {product.benefits.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="container apps-wrap">
+      <div class="apps-box">
+        <div>
+          <span class="eyebrow">Recommended Spaces</span>
+          <h3>Suitable Room Applications</h3>
+          <div class="room-chips">
+            {product.suitableRooms.map((room) => <span class="chip">{room}</span>)}
+          </div>
+        </div>
+        <div class="variants-col">
+          <h3>Available Styles &amp; Options</h3>
+          <div class="variant-grid">
+            {product.variants.map((v) => (
+              <div class="variant-item">
+                <strong>{v.name}</strong>
+                <p>{v.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="section section--linen">
+    <div class="container faq-wrap">
+      <div class="section-header" style="margin-bottom:1.5rem;">
+        <span class="eyebrow">Common Questions</span>
+        <h2>{product.name} — FAQs</h2>
+      </div>
+      <div class="faq-list">
+        {product.faqs.map((faq) => (
+          <details class="faq-item">
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED PRODUCTS -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Explore More Systems</span>
+        <h2>Related Window Coverings</h2>
+      </div>
+
+      <div class="grid-3">
+        {related.map((item) => (
+          <article class="card related-card">
+            <a href={`/products/${item.slug}`} class="related-card__media">
+              {item.images.length > 0 ? (
+                <Image
+                  src={item.images[0].src}
+                  alt={item.images[0].alt}
+                  widths={[360, 560]}
+                  sizes="(max-width: 640px) 100vw, 360px"
+                  loading="lazy"
+                />
+              ) : (
+                <BlindSystemIllustration kind={item.diagramKind || 'roller'} compact />
+              )}
+            </a>
+            <div class="related-card__body">
+              <span class="eyebrow">{item.eyebrow}</span>
+              <h3><a href={`/products/${item.slug}`}>{item.name}</a></h3>
+              <p>{item.summary}</p>
+              <a href={`/products/${item.slug}`} class="text-link">View {item.name} &rarr;</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const stage = document.querySelector('[data-gallery-stage]');
+    if (!stage) return;
+    const slides = stage.querySelectorAll('[data-slide-index]');
+    const thumbs = stage.querySelectorAll('[data-thumb-index]');
+    if (!slides.length || !thumbs.length) return;
+
+    thumbs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = btn.getAttribute('data-thumb-index');
+        slides.forEach((s) => s.classList.toggle('is-active', s.getAttribute('data-slide-index') === idx));
+        thumbs.forEach((t) => {
+          const active = t.getAttribute('data-thumb-index') === idx;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-pressed', String(active));
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .product-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  @media (min-width: 940px) {
+    .product-hero {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .product-hero__copy h1 {
+    margin-top: 0.55rem;
+    margin-bottom: 1rem;
+  }
+
+  .info-box {
+    margin-top: 1.35rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--accent-ochre-soft);
+    border-left: 3px solid var(--accent-ochre);
+    font-size: 0.92rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .product-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.75rem;
+  }
+
+  .media-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .diagram-stage {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-hairline);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .media-stage__main {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-hairline);
+    box-shadow: var(--shadow-soft);
+    background-color: var(--bg-white);
+  }
+
+  .stage-slide {
+    display: none;
+    margin: 0;
+  }
+
+  .stage-slide.is-active {
+    display: block;
+  }
+
+  .stage-slide img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .stage-slide figcaption {
+    padding: 0.75rem 1rem;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    background-color: var(--bg-ivory);
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .media-stage__thumbs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .stage-thumb {
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg-white);
+    cursor: pointer;
+    aspect-ratio: 3 / 4;
+    opacity: 0.72;
+    transition: opacity var(--transition), border-color var(--transition);
+  }
+
+  .stage-thumb:hover,
+  .stage-thumb.is-active {
+    opacity: 1;
+    border-color: var(--accent-ochre);
+  }
+
+  .stage-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .detail-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  @media (min-width: 860px) {
+    .detail-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .detail-panel {
+    padding: clamp(1.5rem, 3vw, 2.1rem);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .detail-panel h2 {
+    margin-top: 0.45rem;
+    margin-bottom: 1rem;
+    font-size: 1.85rem;
+  }
+
+  .check-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+
+  .apps-wrap {
+    margin-top: 2rem;
+  }
+
+  .apps-box {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-hairline);
+    background-color: var(--bg-white);
+  }
+
+  @media (min-width: 900px) {
+    .apps-box {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+  }
+
+  .apps-box h3 {
+    margin-top: 0.35rem;
+    margin-bottom: 0.9rem;
+    font-size: 1.45rem;
+  }
+
+  .room-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .variant-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 600px) {
+    .variant-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .variant-item {
+    padding: 0.95rem 1.05rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .variant-item strong {
+    display: block;
+    font-size: 0.93rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .variant-item p {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .faq-wrap {
+    max-width: 820px;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .faq-item {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+  }
+
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.98rem;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .faq-item summary::after {
+    content: '+';
+    font-size: 1.25rem;
+    color: var(--accent-ochre-dark);
+  }
+
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+
+  .faq-item p {
+    margin-top: 0.75rem;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+
+  .related-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .related-card__media {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background-color: var(--bg-linen);
+  }
+
+  .related-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .related-card__body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+  }
+
+  .related-card__body p {
+    font-size: 0.89rem;
+    color: var(--ink-muted);
+    flex: 1;
+  }
+
+  .text-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-charcoal);
+  }
+
+  .text-link:hover {
+    color: var(--accent-ochre-dark);
+    text-decoration: underline;
+  }
+</style>

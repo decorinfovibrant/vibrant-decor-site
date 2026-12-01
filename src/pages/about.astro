@@ -1,0 +1,338 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PRODUCT_CATEGORIES } from '../data/products';
+import { SITE, buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from '../data/site';
+
+import aboutHero from '../assets/images/curtains-staircase-gold-ochre.webp';
+import aboutDetail from '../assets/images/curtains-pleated-ochre-closeup.webp';
+
+const values = [
+  {
+    title: 'Honest Light & Colour Guidance',
+    description:
+      'Every room receives daylight differently. We bring swatches to your actual window wall so you judge fabric weave and opacity beside your own paint and furniture.',
+  },
+  {
+    title: 'Tailored Fitment, Never Ready-Made Compromise',
+    description:
+      'From double-height foyer tracks to compact staircase landings and L-shaped corner windows, every curtain and blind is cut and stitched to site measurements.',
+  },
+  {
+    title: '100% Online & Stress-Free',
+    description:
+      'No physical store visits or weekend showroom queues. Enquiries, sample requests, measurements, and scheduling happen directly via WhatsApp and Instagram.',
+  },
+  {
+    title: 'Clean Installation Standards',
+    description:
+      'Bracket alignment, level cassette mounting, clean pleat dressing, and tidy handover are treated as essential parts of the finished window.',
+  },
+];
+
+const whyChoose = [
+  '100% online doorstep consultation across Malappuram, Kozhikode, and Wayanad—no showroom markup or travel hassle.',
+  'Curated guidance across six core systems: Curtains, Roman, Roller, Zebra, Venetian, and Pleated Blinds.',
+  'Made-to-measure sizing with clear itemised WhatsApp quotations before fabrication begins.',
+  'Direct support with the same team from initial enquiry through final fitting.',
+];
+---
+
+<BaseLayout
+  title="About Vibrant Decor | Online Custom Curtains & Blinds Studio"
+  description="Learn who we are, our vision, mission, product expertise across six window systems, and brand values at Vibrant Decor—serving Malappuram, Kozhikode, and Wayanad."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'About Us', url: '/about' },
+  ]}
+>
+  <!-- WHO WE ARE -->
+  <section class="section section--linen">
+    <div class="container about-hero">
+      <div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">About Us</span>
+        </nav>
+        <span class="eyebrow">Who We Are · {SITE.name}</span>
+        <h1>A 100% Online Window Furnishings Studio Built Around Your Home</h1>
+        <p class="lead">
+          Vibrant Decor is an online-first curtains and window-blinds brand serving residential and hospitality interiors across Malappuram, Kozhikode, and Wayanad, Kerala. Without a traditional retail storefront, we bring curated swatches, design guidance, custom measurement, and installation straight to your windows.
+        </p>
+        <div class="about-hero__actions">
+          <a
+            href={buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp"
+            data-track="whatsapp_click"
+            data-track-label="about_hero_whatsapp"
+          >
+            Start a WhatsApp Conversation
+          </a>
+          <a
+            href={SITE.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--secondary"
+            data-track="instagram_click"
+            data-track-label="about_hero_instagram"
+          >
+            Follow {SITE.instagramHandle}
+          </a>
+        </div>
+      </div>
+
+      <div class="about-hero__img">
+        <Image
+          src={aboutHero}
+          alt="Tailored full-height gold-ochre drapery framing a modern Kerala staircase foyer"
+          widths={[440, 760]}
+          sizes="(max-width: 900px) 100vw, 480px"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR VISION & OUR MISSION -->
+  <section class="section section--white">
+    <div class="container grid-2">
+      <div class="mission-card">
+        <span class="eyebrow">Our Vision</span>
+        <h2>Thoughtful Window Styling Accessible in Every Room Light</h2>
+        <p class="lead">
+          To make tailored, well-proportioned curtains and modern window blinds effortless to select and commission—evaluated directly inside the homeowner’s own light rather than under harsh showroom fixtures.
+        </p>
+      </div>
+      <div class="mission-card">
+        <span class="eyebrow">Our Mission</span>
+        <h2>Clarity, Customisation &amp; Personal Guidance From First Message to Fit</h2>
+        <p class="lead">
+          To guide every enquiry with honest fabric recommendations, precise window measurement, transparent itemised quotations, and neat installation across Malappuram, Kozhikode, and Wayanad.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO & OUR PRODUCT EXPERTISE -->
+  <section class="section section--ivory">
+    <div class="container philosophy-split">
+      <div class="philosophy-split__img">
+        <Image
+          src={aboutDetail}
+          alt="Close-up of uniform vertical pleats on custom ochre curtains alongside soft white sheer fabric"
+          widths={[420, 700]}
+          sizes="(max-width: 900px) 100vw, 440px"
+          loading="lazy"
+        />
+      </div>
+      <div class="philosophy-split__copy">
+        <span class="eyebrow">What We Do &amp; Our Product Expertise</span>
+        <h2>Six Custom Window Systems Tailored to Architecture &amp; Climate</h2>
+        <p class="lead">
+          We handle consultation, fabric selection assistance, customisation, design guidance, and quotation assistance across six core window coverings—balancing Kerala’s tropical daylight, monsoon humidity, and privacy needs.
+        </p>
+        <ul class="std-list">
+          {PRODUCT_CATEGORIES.map((p) => (
+            <li>
+              <a href={`/products/${p.slug}`} class="expertise-link"><strong>{p.name}:</strong></a> {p.summary}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR BRAND VALUES -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Our Brand Values</span>
+        <h2>Principles Behind Every Installation</h2>
+      </div>
+      <div class="grid-2">
+        {
+          values.map((v) => (
+            <div class="value-card">
+              <h3>{v.title}</h3>
+              <p>{v.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE VIBRANT DECOR -->
+  <section class="section section--dark">
+    <div class="container why-choose-wrap">
+      <div>
+        <span class="eyebrow">Why Choose Vibrant Decor</span>
+        <h2>Built for Modern Online Convenience &amp; Precision Finish</h2>
+        <ul class="why-list">
+          {whyChoose.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="why-choose-cta">
+        <a
+          href={buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--whatsapp"
+          data-track="whatsapp_click"
+          data-track-label="about_bottom_whatsapp"
+        >
+          Book Your Consultation
+        </a>
+        <a href="/services" class="btn btn--ghost-light">View Our Services</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .about-hero {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+  }
+
+  .about-hero h1 {
+    margin-top: 0.55rem;
+    margin-bottom: 1rem;
+  }
+
+  .about-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.65rem;
+  }
+
+  .about-hero__img {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-hairline);
+    box-shadow: var(--shadow-soft);
+    aspect-ratio: 4 / 5;
+  }
+
+  .about-hero__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .mission-card {
+    padding: clamp(1.5rem, 3vw, 2.2rem);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .mission-card h2 {
+    margin-top: 0.45rem;
+    margin-bottom: 0.85rem;
+    font-size: 1.95rem;
+  }
+
+  .value-card {
+    padding: 1.6rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .value-card h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  .value-card p {
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+  }
+
+  .philosophy-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .philosophy-split {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+  }
+
+  .philosophy-split__img {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-hairline);
+    aspect-ratio: 3 / 4;
+  }
+
+  .philosophy-split__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .philosophy-split__copy h2 {
+    margin-top: 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .std-list {
+    margin: 1.4rem 0 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+  }
+
+  .expertise-link:hover {
+    color: var(--accent-ochre-dark);
+    text-decoration: underline;
+  }
+
+  .why-choose-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .why-choose-wrap h2 {
+    margin-top: 0.5rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .why-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    color: var(--ink-on-dark-muted);
+    max-width: 680px;
+  }
+
+  .why-choose-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

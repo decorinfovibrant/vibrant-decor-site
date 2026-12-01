@@ -1,0 +1,214 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlindSystemIllustration from '../components/BlindSystemIllustration.astro';
+import { PRODUCT_CATEGORIES } from '../data/products';
+import { buildWhatsAppUrl, SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Curtains, Roman, Roller, Zebra, Venetian & Pleated Blinds | Vibrant Decor"
+  description="Explore made-to-measure curtains, roman blinds, zebra blinds, roller blinds, venetian blinds, and pleated blinds by Vibrant Decor across Malappuram, Kozhikode, and Wayanad."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Products', url: '/products' },
+  ]}
+>
+  <section class="page-hero section section--linen">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Products</span>
+      </nav>
+      <span class="eyebrow">Six Custom Window Systems</span>
+      <h1>Curtains &amp; Window Blinds Crafted to Your Exact Measurements</h1>
+      <p class="lead">
+        Explore all six window-covering collections below or open any dedicated product page for features, benefits, FAQs, and room applications.
+      </p>
+
+      <nav class="category-pills" aria-label="Jump to product category">
+        {PRODUCT_CATEGORIES.map((cat) => (
+          <a href={`/products/${cat.slug}`} class="chip category-pill">{cat.name}</a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container grid-3">
+      {
+        PRODUCT_CATEGORIES.map((cat, idx) => (
+          <article id={cat.id} class="card catalog-card">
+            <a href={`/products/${cat.slug}`} class="catalog-card__media">
+              {cat.images.length > 0 ? (
+                <Image
+                  src={cat.images[0].src}
+                  alt={cat.images[0].alt}
+                  widths={[380, 620]}
+                  sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 370px"
+                  loading={idx < 3 ? 'eager' : 'lazy'}
+                />
+              ) : (
+                <BlindSystemIllustration kind={cat.diagramKind || 'roller'} compact />
+              )}
+            </a>
+            <div class="catalog-card__body">
+              <span class="eyebrow">{cat.eyebrow}</span>
+              <h2><a href={`/products/${cat.slug}`}>{cat.name}</a></h2>
+              <p class="catalog-card__desc">{cat.summary}</p>
+              <ul class="catalog-card__highlights">
+                {cat.highlights.slice(0, 2).map((h) => <li>{h}</li>)}
+              </ul>
+              <div class="catalog-card__actions">
+                <a href={`/products/${cat.slug}`} class="btn btn--primary btn--sm">
+                  View Details
+                </a>
+                <a
+                  href={buildWhatsAppUrl(cat.whatsappMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--whatsapp btn--sm"
+                  data-track="product_enquiry"
+                  data-track-label={`products_grid_${cat.slug}`}
+                >
+                  WhatsApp Enquiry
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container products-note">
+      <div>
+        <span class="eyebrow">100% Online · Custom Quotations</span>
+        <h2>Made-to-Measure Quotes After Window Review</h2>
+        <p class="lead">
+          Share your window photos or request a doorstep visit across Malappuram, Kozhikode, or Wayanad for accurate swatch guidance and an itemised WhatsApp quotation.
+        </p>
+      </div>
+      <a
+        href={buildWhatsAppUrl(`Hello Vibrant Decor, please help me choose the right curtains and blinds for my home.`)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--whatsapp"
+        data-track="whatsapp_click"
+        data-track-label="products_bottom_whatsapp"
+      >
+        Request Shade Cards ({SITE.whatsappDisplay})
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero h1 {
+    margin-top: 0.55rem;
+    margin-bottom: 0.9rem;
+    max-width: 820px;
+  }
+
+  .page-hero .lead {
+    max-width: 680px;
+  }
+
+  .category-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1.5rem;
+  }
+
+  .category-pill {
+    background-color: var(--bg-white);
+    font-weight: 600;
+    color: var(--ink-charcoal);
+    padding: 0.5rem 1rem;
+    transition: background-color var(--transition), border-color var(--transition);
+  }
+
+  .category-pill:hover {
+    background-color: var(--bg-charcoal);
+    color: var(--ink-on-dark);
+    border-color: var(--bg-charcoal);
+  }
+
+  .catalog-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .catalog-card__media {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background-color: var(--bg-linen);
+  }
+
+  .catalog-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .catalog-card:hover .catalog-card__media img {
+    transform: scale(1.04);
+  }
+
+  .catalog-card__body {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    flex: 1;
+  }
+
+  .catalog-card__body h2 {
+    font-size: 1.75rem;
+  }
+
+  .catalog-card__desc {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+
+  .catalog-card__highlights {
+    margin: 0.25rem 0 0.5rem;
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--ink-subtle);
+    flex: 1;
+  }
+
+  .catalog-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .products-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .products-note h2 {
+    margin-top: 0.45rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .products-note .lead {
+    max-width: 660px;
+  }
+</style>

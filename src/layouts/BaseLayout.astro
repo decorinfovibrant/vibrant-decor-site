@@ -1,0 +1,213 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { SITE } from '../data/site';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  canonicalPath?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  extraSchema?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  ogImage = '/images/posters/curtains-double-layer-cove.webp',
+  canonicalPath = Astro.url.pathname,
+  breadcrumbs,
+  extraSchema,
+  noindex = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const ogImageUrl = new URL(ogImage, SITE.url).toString();
+
+// Verified business structured data (no fabricated address or store coordinates)
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: SITE.name,
+  description: SITE.description,
+  url: SITE.url,
+  telephone: '+91-89435-85755',
+  sameAs: [SITE.instagramUrl],
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Malappuram, Kerala, India' },
+    { '@type': 'AdministrativeArea', name: 'Kozhikode, Kerala, India' },
+    { '@type': 'AdministrativeArea', name: 'Wayanad, Kerala, India' },
+  ],
+  serviceType: [
+    'Custom Curtains',
+    'Zebra Blinds',
+    'Roman Blinds',
+    'Roller Blinds',
+    'Doorstep Window Measurement & Installation',
+  ],
+};
+
+const breadcrumbSchema = breadcrumbs
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((b, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: b.name,
+        item: new URL(b.url, SITE.url).toString(),
+      })),
+    }
+  : null;
+
+const schemas: Record<string, unknown>[] = [businessSchema];
+if (breadcrumbSchema) schemas.push(breadcrumbSchema);
+if (extraSchema) {
+  if (Array.isArray(extraSchema)) schemas.push(...extraSchema);
+  else schemas.push(extraSchema);
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#1E1D1B" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content="en_IN" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans (non-render-blocking) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      id="google-fonts-css"
+      rel="stylesheet"
+      media="print"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        const gf = document.getElementById('google-fonts-css');
+        if (gf instanceof HTMLLinkElement) {
+          if (gf.sheet) gf.media = 'all';
+          else gf.addEventListener('load', () => { gf.media = 'all'; });
+        }
+      })();
+    </script>
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    {
+      schemas.map((schemaObj) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schemaObj)} />
+      ))
+    }
+
+    {/* Optional GA4 — activated only when PUBLIC_GA4_ID is configured */}
+    {
+      SITE.ga4Id && (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4Id}`} />
+          <script
+            is:inline
+            define:vars={{ ga4Id: SITE.ga4Id }}
+          >
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', ga4Id);
+          </script>
+        </>
+      )
+    }
+
+    {/* Optional Meta Pixel — activated only when PUBLIC_META_PIXEL_ID is configured */}
+    {
+      SITE.metaPixelId && (
+        <script
+          is:inline
+          define:vars={{ pixelId: SITE.metaPixelId }}
+        >
+          !function(f,b,e,v,n,t,s)
+          {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+          n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+          if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+          n.queue=[];t=b.createElement(e);t.async=!0;
+          t.src=v;s=b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t,s)}(window, document,'script',
+          'https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init', pixelId);
+          fbq('track', 'PageView');
+        </script>
+      )
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <Header currentPath={Astro.url.pathname} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFloat />
+
+    <script is:inline>
+      (() => {
+        window.vibrantTrack = function (eventName, params) {
+          const payload = params || {};
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, payload);
+          }
+          if (typeof window.fbq === 'function') {
+            if (eventName === 'whatsapp_click' || eventName === 'product_enquiry' || eventName === 'contact_form_submit') {
+              window.fbq('track', 'Lead', payload);
+            } else {
+              window.fbq('trackCustom', eventName, payload);
+            }
+          }
+        };
+
+        document.addEventListener('click', (event) => {
+          const target = event.target instanceof Element ? event.target.closest('[data-track]') : null;
+          if (!target) return;
+          const eventName = target.getAttribute('data-track');
+          const label = target.getAttribute('data-track-label') || '';
+          if (eventName) {
+            window.vibrantTrack(eventName, { event_label: label });
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
