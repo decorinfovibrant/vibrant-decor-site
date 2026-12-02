@@ -1,2 +1,1 @@
-# Redirect www to canonical apex domain on Cloudflare Pages
-https://www.vibrantdecor.online/* https://vibrantdecor.online/:splat 301!
+# www-to-apex 301 redirect is configured via Cloudflare Redirect Rules

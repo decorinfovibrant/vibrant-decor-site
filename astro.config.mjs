@@ -7,14 +7,7 @@ export default defineConfig({
   devToolbar: {
     enabled: false,
   },
-  integrations: [
-    sitemap({
-      filter: (page) =>
-        !page.endsWith('/malappuram/') &&
-        !page.endsWith('/kozhikode/') &&
-        !page.endsWith('/wayanad/'),
-    }),
-  ],
+  integrations: [sitemap()],
   build: {
     inlineStylesheets: 'auto',
   },
