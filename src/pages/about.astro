@@ -9,56 +9,47 @@ import aboutDetail from '../assets/images/curtains-pleated-ochre-closeup.webp';
 
 const values = [
   {
-    title: 'Honest Light & Colour Guidance',
+    title: 'Check Colours in Your Own Home Light',
     description:
-      'Every room receives daylight differently. We bring swatches to your actual window wall so you judge fabric weave and opacity beside your own paint and furniture.',
+      'Shop lights often make fabric colours look different. We bring sample books to your home so you see them right beside your walls and lights.',
   },
   {
-    title: 'Tailored Fitment, Never Ready-Made Compromise',
+    title: 'Custom Made to Your Window Size',
     description:
-      'From double-height foyer tracks to compact staircase landings and L-shaped corner windows, every curtain and blind is cut and stitched to site measurements.',
+      'Every curtain and blind is measured at your home and stitched to fit neatly—whether it is a small bedroom window or a tall staircase.',
   },
   {
     title: '100% Online & Stress-Free',
     description:
-      'No physical store visits or weekend showroom queues. Enquiries, sample requests, measurements, and scheduling happen directly via WhatsApp and Instagram.',
+      'No store visits or traffic needed. You can chat, choose samples, book measurements, and get updates directly on WhatsApp or Instagram.',
   },
   {
-    title: 'Clean Installation Standards',
+    title: 'Clean & Neat Fitting',
     description:
-      'Bracket alignment, level cassette mounting, clean pleat dressing, and tidy handover are treated as essential parts of the finished window.',
+      'Our team mounts tracks and blinds straight, checks smooth movement, and leaves your room tidy after fitting.',
   },
 ];
 
 const whyChoose = [
-  '100% online doorstep consultation across Malappuram, Kozhikode, and Wayanad—no showroom markup or travel hassle.',
-  'Curated guidance across six core systems: Curtains, Roman, Roller, Zebra, Venetian, and Pleated Blinds.',
-  'Made-to-measure sizing with clear itemised WhatsApp quotations before fabrication begins.',
-  'Direct support with the same team from initial enquiry through final fitting.',
+  'Home sample visits at your doorstep—no showroom travel needed.',
+  'All 6 window styles: Curtains, Roman, Zebra, Roller, Venetian, and Pleated Blinds.',
+  'Custom window sizing with a clear WhatsApp quote before work begins.',
+  'Direct support from the same team from your first message to final fitting.',
 ];
 ---
 
 <BaseLayout
-  title="About Vibrant Decor | Online Custom Curtains & Blinds Studio"
-  description="Learn who we are, our vision, mission, product expertise across six window systems, and brand values at Vibrant Decor—serving Malappuram, Kozhikode, and Wayanad."
-  breadcrumbs={[
-    { name: 'Home', url: '/' },
-    { name: 'About Us', url: '/about' },
-  ]}
+  title="About Vibrant Decor | Online Curtains & Window Blinds Studio"
+  description="Learn about Vibrant Decor—a 100% online curtains and window blinds studio offering home sample visits and custom fitting."
 >
   <!-- WHO WE ARE -->
   <section class="section section--linen">
     <div class="container about-hero">
       <div>
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">About Us</span>
-        </nav>
         <span class="eyebrow">Who We Are · {SITE.name}</span>
-        <h1>A 100% Online Window Furnishings Studio Built Around Your Home</h1>
+        <h1>A 100% Online Curtains &amp; Blinds Studio That Comes to Your Home</h1>
         <p class="lead">
-          Vibrant Decor is an online-first curtains and window-blinds brand serving residential and hospitality interiors across Malappuram, Kozhikode, and Wayanad, Kerala. Without a traditional retail storefront, we bring curated swatches, design guidance, custom measurement, and installation straight to your windows.
+          Vibrant Decor is an online-first curtains and window blinds studio. Instead of asking you to visit a shop, we bring fabric books and blind samples directly to your home, measure every window, and handle fitting cleanly.
         </p>
         <div class="about-hero__actions">
           <a
@@ -69,17 +60,17 @@ const whyChoose = [
             data-track="whatsapp_click"
             data-track-label="about_hero_whatsapp"
           >
-            Start a WhatsApp Conversation
+            Message on WhatsApp
           </a>
           <a
-            href={SITE.instagramUrl}
+            href={SITE.instagramDmUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn--secondary"
+            class="btn btn--instagram"
             data-track="instagram_click"
             data-track-label="about_hero_instagram"
           >
-            Follow {SITE.instagramHandle}
+            Instagram DM ({SITE.instagramHandle})
           </a>
         </div>
       </div>
@@ -87,7 +78,7 @@ const whyChoose = [
       <div class="about-hero__img">
         <Image
           src={aboutHero}
-          alt="Tailored full-height gold-ochre drapery framing a modern Kerala staircase foyer"
+          alt="Tall gold-ochre curtains fitted neatly beside a modern Kerala staircase"
           widths={[440, 760]}
           sizes="(max-width: 900px) 100vw, 480px"
           loading="eager"
@@ -101,16 +92,16 @@ const whyChoose = [
     <div class="container grid-2">
       <div class="mission-card">
         <span class="eyebrow">Our Vision</span>
-        <h2>Thoughtful Window Styling Accessible in Every Room Light</h2>
+        <h2>Making Custom Curtains &amp; Blinds Simple to Choose at Home</h2>
         <p class="lead">
-          To make tailored, well-proportioned curtains and modern window blinds effortless to select and commission—evaluated directly inside the homeowner’s own light rather than under harsh showroom fixtures.
+          We want every homeowner to pick curtains and blinds calmly in their own room light—without rushing through crowded shops or guessing colours.
         </p>
       </div>
       <div class="mission-card">
         <span class="eyebrow">Our Mission</span>
-        <h2>Clarity, Customisation &amp; Personal Guidance From First Message to Fit</h2>
+        <h2>Honest Advice, Exact Sizing &amp; Clean Fitting</h2>
         <p class="lead">
-          To guide every enquiry with honest fabric recommendations, precise window measurement, transparent itemised quotations, and neat installation across Malappuram, Kozhikode, and Wayanad.
+          We guide every customer with simple explanations, accurate home measurements, clear WhatsApp quotes, and neat fitting.
         </p>
       </div>
     </div>
@@ -122,17 +113,17 @@ const whyChoose = [
       <div class="philosophy-split__img">
         <Image
           src={aboutDetail}
-          alt="Close-up of uniform vertical pleats on custom ochre curtains alongside soft white sheer fabric"
+          alt="Close-up of neat pleats on custom ochre curtains beside white sheer fabric"
           widths={[420, 700]}
           sizes="(max-width: 900px) 100vw, 440px"
           loading="lazy"
         />
       </div>
       <div class="philosophy-split__copy">
-        <span class="eyebrow">What We Do &amp; Our Product Expertise</span>
-        <h2>Six Custom Window Systems Tailored to Architecture &amp; Climate</h2>
+        <span class="eyebrow">What We Offer</span>
+        <h2>Six Window Styles for Every Room &amp; Budget</h2>
         <p class="lead">
-          We handle consultation, fabric selection assistance, customisation, design guidance, and quotation assistance across six core window coverings—balancing Kerala’s tropical daylight, monsoon humidity, and privacy needs.
+          Whether you are furnishing a new house or updating one room, we help you pick options suited for Kerala’s sun, monsoon rain, and daily cleaning.
         </p>
         <ul class="std-list">
           {PRODUCT_CATEGORIES.map((p) => (
@@ -149,8 +140,8 @@ const whyChoose = [
   <section class="section section--white">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Our Brand Values</span>
-        <h2>Principles Behind Every Installation</h2>
+        <span class="eyebrow">How We Work</span>
+        <h2>What You Can Expect From Us</h2>
       </div>
       <div class="grid-2">
         {
@@ -170,7 +161,7 @@ const whyChoose = [
     <div class="container why-choose-wrap">
       <div>
         <span class="eyebrow">Why Choose Vibrant Decor</span>
-        <h2>Built for Modern Online Convenience &amp; Precision Finish</h2>
+        <h2>Personal Care From First Message to Final Fitting</h2>
         <ul class="why-list">
           {whyChoose.map((item) => <li>{item}</li>)}
         </ul>
@@ -184,7 +175,17 @@ const whyChoose = [
           data-track="whatsapp_click"
           data-track-label="about_bottom_whatsapp"
         >
-          Book Your Consultation
+          Book Your Home Visit
+        </a>
+        <a
+          href={SITE.instagramDmUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--ghost-light"
+          data-track="instagram_click"
+          data-track-label="about_bottom_instagram"
+        >
+          Instagram DM
         </a>
         <a href="/services" class="btn btn--ghost-light">View Our Services</a>
       </div>

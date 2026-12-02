@@ -8,16 +8,16 @@ const { kind, compact = false } = Astro.props;
 
 const labels = {
   roller: {
-    aria: 'Architectural diagram of a custom Roller Blind showing aluminium roller tube, sunscreen or blackout fabric sheet, bottom bar, and chain drive',
-    caption: 'Architectural System Illustration · Request live Roller Blind shade cards on WhatsApp',
+    aria: 'Simple diagram of a Roller Blind showing top roller tube, flat fabric sheet, bottom bar, and pull chain',
+    caption: 'How a Roller Blind works · Ask on WhatsApp or Instagram for shade cards',
   },
   venetian: {
-    aria: 'Architectural diagram of a custom Venetian Blind showing top headrail, tilting horizontal slats, lift cords, and tilt wand',
-    caption: 'Architectural System Illustration · Request live Venetian Blind slat samples on WhatsApp',
+    aria: 'Simple diagram of a Venetian Blind showing top rail, horizontal tilting slats, and tilt rod',
+    caption: 'How a Venetian Blind works · Ask on WhatsApp or Instagram for slat samples',
   },
   pleated: {
-    aria: 'Architectural diagram of a custom Pleated Blind showing slim headrail, crisp accordion-folded fabric pleats, and compact bottom rail',
-    caption: 'Architectural System Illustration · Request live Pleated Blind fabric swatches on WhatsApp',
+    aria: 'Simple diagram of a Pleated Blind showing slim top rail, zigzag folded fabric, and flat top fold',
+    caption: 'How a Pleated Blind works · Ask on WhatsApp or Instagram for fabric samples',
   },
 } as const;
 ---
@@ -53,12 +53,12 @@ const labels = {
         <line x1="356" y1="72" x2="356" y2="335" stroke="#585249" stroke-width="2" stroke-dasharray="3 4" />
         <rect x="351" y="330" width="10" height="18" rx="5" fill="#9C763E" />
         <g font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#1E1D1B" font-weight="600">
-          <rect x="88" y="16" width="164" height="24" rx="12" fill="#FFFFFF" stroke="#CFC4B4" />
-          <text x="170" y="32" text-anchor="middle">Aluminium Roller Tube</text>
-          <rect x="116" y="170" width="188" height="26" rx="13" fill="#FAF7F2" stroke="#CFC4B4" />
-          <text x="210" y="187" text-anchor="middle">Sunscreen / Blackout Weave</text>
-          <rect x="122" y="318" width="176" height="24" rx="12" fill="#FFFFFF" stroke="#CFC4B4" />
-          <text x="210" y="334" text-anchor="middle">Weighted Bottom Rail</text>
+          <rect x="92" y="16" width="156" height="24" rx="12" fill="#FFFFFF" stroke="#CFC4B4" />
+          <text x="170" y="32" text-anchor="middle">Top Roll-Up Tube</text>
+          <rect x="102" y="170" width="216" height="26" rx="13" fill="#FAF7F2" stroke="#CFC4B4" />
+          <text x="210" y="187" text-anchor="middle">Flat Fabric (Sunscreen / Blackout)</text>
+          <rect x="128" y="318" width="164" height="24" rx="12" fill="#FFFFFF" stroke="#CFC4B4" />
+          <text x="210" y="334" text-anchor="middle">Pull Chain &amp; Bottom Bar</text>
         </g>
       </>
     )}
@@ -66,7 +66,6 @@ const labels = {
     {kind === 'venetian' && (
       <>
         <rect x="66" y="54" width="288" height="18" rx="3" fill="#2A2825" />
-        {/* Tilting horizontal slats */}
         <g>
           {Array.from({ length: 13 }).map((_, i) => {
             const y = 84 + i * 18;
@@ -78,20 +77,18 @@ const labels = {
             );
           })}
         </g>
-        {/* Vertical ladder tapes */}
         <line x1="128" y1="72" x2="128" y2="314" stroke="#4D473F" stroke-width="1.5" />
         <line x1="292" y1="72" x2="292" y2="314" stroke="#4D473F" stroke-width="1.5" />
         <rect x="70" y="314" width="280" height="10" rx="3" fill="#2A2825" />
-        {/* Tilt wand */}
         <line x1="84" y1="72" x2="84" y2="275" stroke="#FAF7F2" stroke-width="3.5" />
         <line x1="84" y1="72" x2="84" y2="275" stroke="#585249" stroke-width="1.5" />
         <g font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#1E1D1B" font-weight="600">
-          <rect x="108" y="16" width="154" height="24" rx="12" fill="#FFFFFF" stroke="#CFC4B4" />
-          <text x="185" y="32" text-anchor="middle">Venetian Headrail</text>
-          <rect x="118" y="182" width="184" height="26" rx="13" fill="#FAF7F2" stroke="#CFC4B4" />
-          <text x="210" y="199" text-anchor="middle">Directional Tilting Slats</text>
-          <rect x="130" y="336" width="160" height="24" rx="12" fill="#FFFFFF" stroke="#CFC4B4" />
-          <text x="210" y="352" text-anchor="middle">Precision Tilt &amp; Lift</text>
+          <rect x="114" y="16" width="142" height="24" rx="12" fill="#FFFFFF" stroke="#CFC4B4" />
+          <text x="185" y="32" text-anchor="middle">Top Support Rail</text>
+          <rect x="112" y="182" width="196" height="26" rx="13" fill="#FAF7F2" stroke="#CFC4B4" />
+          <text x="210" y="199" text-anchor="middle">Tilting Slats (Light &amp; Air)</text>
+          <rect x="120" y="336" width="180" height="24" rx="12" fill="#FFFFFF" stroke="#CFC4B4" />
+          <text x="210" y="352" text-anchor="middle">Twist Rod to Tilt Open/Shut</text>
         </g>
       </>
     )}
@@ -99,7 +96,6 @@ const labels = {
     {kind === 'pleated' && (
       <>
         <rect x="68" y="56" width="284" height="14" rx="3" fill="#2A2825" />
-        {/* Accordion pleats alternating shaded bands */}
         <g>
           {Array.from({ length: 14 }).map((_, i) => {
             const y = 70 + i * 16;
@@ -112,11 +108,11 @@ const labels = {
         <rect x="70" y="294" width="280" height="9" rx="3" fill="#2A2825" />
         <g font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#1E1D1B" font-weight="600">
           <rect x="108" y="16" width="166" height="24" rx="12" fill="#FFFFFF" stroke="#CFC4B4" />
-          <text x="191" y="32" text-anchor="middle">Slim Recess Headrail</text>
+          <text x="191" y="32" text-anchor="middle">Slim Frame Top Bar</text>
           <rect x="114" y="170" width="192" height="26" rx="13" fill="#FAF7F2" stroke="#CFC4B4" />
-          <text x="210" y="187" text-anchor="middle">Accordion-Pleated Textile</text>
-          <rect x="114" y="318" width="192" height="24" rx="12" fill="#FFFFFF" stroke="#CFC4B4" />
-          <text x="210" y="334" text-anchor="middle">Ultra-Slim Top Stack Height</text>
+          <text x="210" y="187" text-anchor="middle">Crisp Zigzag Pleated Cloth</text>
+          <rect x="116" y="318" width="188" height="24" rx="12" fill="#FFFFFF" stroke="#CFC4B4" />
+          <text x="210" y="334" text-anchor="middle">Folds Super Thin at the Top</text>
         </g>
       </>
     )}

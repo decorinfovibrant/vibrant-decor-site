@@ -5,17 +5,11 @@ import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import { SITE } from '../data/site';
 
-interface BreadcrumbItem {
-  name: string;
-  url: string;
-}
-
 interface Props {
   title: string;
   description: string;
   ogImage?: string;
   canonicalPath?: string;
-  breadcrumbs?: BreadcrumbItem[];
   extraSchema?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
 }
@@ -25,7 +19,6 @@ const {
   description,
   ogImage = '/images/posters/curtains-double-layer-cove.webp',
   canonicalPath = Astro.url.pathname,
-  breadcrumbs,
   extraSchema,
   noindex = false,
 } = Astro.props;
@@ -43,34 +36,20 @@ const businessSchema = {
   telephone: '+91-89435-85755',
   sameAs: [SITE.instagramUrl],
   areaServed: [
-    { '@type': 'AdministrativeArea', name: 'Malappuram, Kerala, India' },
-    { '@type': 'AdministrativeArea', name: 'Kozhikode, Kerala, India' },
-    { '@type': 'AdministrativeArea', name: 'Wayanad, Kerala, India' },
+    { '@type': 'AdministrativeArea', name: 'Kerala, India' },
   ],
   serviceType: [
     'Custom Curtains',
-    'Zebra Blinds',
     'Roman Blinds',
+    'Zebra Blinds',
     'Roller Blinds',
-    'Doorstep Window Measurement & Installation',
+    'Venetian Blinds',
+    'Pleated Blinds',
+    'Home Window Measurement & Fitting',
   ],
 };
 
-const breadcrumbSchema = breadcrumbs
-  ? {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: breadcrumbs.map((b, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        name: b.name,
-        item: new URL(b.url, SITE.url).toString(),
-      })),
-    }
-  : null;
-
 const schemas: Record<string, unknown>[] = [businessSchema];
-if (breadcrumbSchema) schemas.push(breadcrumbSchema);
 if (extraSchema) {
   if (Array.isArray(extraSchema)) schemas.push(...extraSchema);
   else schemas.push(extraSchema);

@@ -31,7 +31,8 @@ const activePath = normalize(currentPath);
           const itemPath = normalize(item.href);
           const isActive =
             activePath === itemPath ||
-            (item.href === '/products' && activePath.startsWith('/products/'));
+            (item.href === '/products' && activePath.startsWith('/products/')) ||
+            (item.href === '/our-work' && activePath === '/gallery');
 
           if ('hasDropdown' in item && item.hasDropdown) {
             return (
@@ -60,8 +61,8 @@ const activePath = normalize(currentPath);
 
                 <div class="dropdown-panel" id="products-dropdown-menu" hidden>
                   <a href="/products" class="dropdown-item dropdown-item--all">
-                    <strong>All Collections</strong>
-                    <span>Compare all 6 window systems</span>
+                    <strong>All Products</strong>
+                    <span>Compare all 6 curtains &amp; blinds</span>
                   </a>
                   <div class="dropdown-divider" role="separator"></div>
                   {PRODUCT_CATEGORIES.map((p) => (
@@ -116,7 +117,7 @@ const activePath = normalize(currentPath);
         data-track="whatsapp_click"
         data-track-label="header_book_consultation"
       >
-        Book Consultation
+        Book Home Visit
       </a>
 
       <button
@@ -161,15 +162,6 @@ const activePath = normalize(currentPath);
         </div>
       </div>
 
-      <div class="mobile-menu__group">
-        <span class="mobile-menu__label">Service Regions</span>
-        <div class="mobile-menu__chips">
-          <a href="/malappuram" class="chip">Malappuram</a>
-          <a href="/kozhikode" class="chip">Kozhikode</a>
-          <a href="/wayanad" class="chip">Wayanad</a>
-        </div>
-      </div>
-
       <div class="mobile-menu__actions">
         <a
           href={buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
@@ -182,14 +174,14 @@ const activePath = normalize(currentPath);
           Chat on WhatsApp ({SITE.whatsappDisplay})
         </a>
         <a
-          href={SITE.instagramUrl}
+          href={SITE.instagramDmUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn--secondary"
           data-track="instagram_click"
           data-track-label="mobile_menu_instagram"
         >
-          Follow {SITE.instagramHandle}
+          Instagram DM ({SITE.instagramHandle})
         </a>
       </div>
     </div>

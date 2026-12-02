@@ -1,5 +1,5 @@
 ---
-import { NAV_LINKS, REGION_LINKS, SITE, buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from '../data/site';
+import { NAV_LINKS, SITE, buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from '../data/site';
 import { PRODUCT_CATEGORIES } from '../data/products';
 
 const year = new Date().getFullYear();
@@ -10,10 +10,10 @@ const year = new Date().getFullYear();
     <div class="footer-brand">
       <div class="footer-logo">
         <span class="footer-logo__name">{SITE.name}</span>
-        <span class="footer-logo__badge">100% Online · Doorstep Service</span>
+        <span class="footer-logo__badge">100% Online · Home Visits</span>
       </div>
       <p class="footer-desc">
-        Custom curtains, roman blinds, roller blinds, zebra blinds, venetian blinds, and pleated blinds—curated, tailored, and installed across Malappuram, Kozhikode, and Wayanad.
+        Custom curtains, roman blinds, roller blinds, zebra blinds, venetian blinds, and pleated blinds—measured, stitched, and fitted right at your home.
       </p>
       <div class="footer-socials">
         <a
@@ -27,14 +27,14 @@ const year = new Date().getFullYear();
           WhatsApp {SITE.whatsappDisplay}
         </a>
         <a
-          href={SITE.instagramUrl}
+          href={SITE.instagramDmUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn--ghost-light btn--sm"
           data-track="instagram_click"
           data-track-label="footer_instagram"
         >
-          Instagram {SITE.instagramHandle}
+          Instagram DM {SITE.instagramHandle}
         </a>
       </div>
     </div>
@@ -59,20 +59,21 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="footer-col">
-      <h3>Service Regions</h3>
+      <h3>How We Help</h3>
       <ul>
-        {REGION_LINKS.map((r) => (
-          <li><a href={r.href}>Curtains &amp; Blinds in {r.label}</a></li>
-        ))}
+        <li><a href="/services">Home Sample Visit</a></li>
+        <li><a href="/services">Window Measurement</a></li>
+        <li><a href="/products">Custom Sizing &amp; Stitching</a></li>
+        <li><a href="/contact">Request a Quote</a></li>
       </ul>
       <p class="footer-note">
-        100% online consultation &amp; doorstep visits only—no physical showroom visit required.
+        100% online service with home sample visits—no showroom visit needed.
       </p>
     </div>
   </div>
 
   <div class="container footer-bottom">
-    <p>&copy; {year} {SITE.name}. Serving Malappuram, Kozhikode &amp; Wayanad, Kerala.</p>
+    <p>&copy; {year} {SITE.name}. Custom Curtains &amp; Window Blinds.</p>
     <p><a href="/privacy-policy">Privacy Policy</a></p>
   </div>
 </footer>

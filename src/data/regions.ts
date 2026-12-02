@@ -27,11 +27,11 @@ export const REGION_GUIDES: RegionGuide[] = [
     name: 'Malappuram',
     seoTitle: 'Custom Curtains & Window Blinds in Malappuram | Vibrant Decor',
     seoDescription:
-      '100% online doorstep consultation for custom curtains, zebra blinds, roman blinds, and roller blinds across Malappuram, Manjeri, Perinthalmanna, Kottakkal, and Tirur.',
-    heroEyebrow: 'Service Region · Malappuram District',
+      '100% online home visit for custom curtains, zebra blinds, roman blinds, roller blinds, venetian blinds, and pleated blinds across Malappuram, Manjeri, Perinthalmanna, Kottakkal, and Tirur.',
+    heroEyebrow: 'Service Area · Malappuram District',
     heroTitle: 'Custom Curtains & Window Blinds Delivered Across Malappuram',
     heroSummary:
-      'Skip highway showroom trips. Vibrant Decor brings curated curtain fabrics and blind shade cards straight to your home in Malappuram for accurate window measurements and installation.',
+      'No need to drive to a shop. We bring curtain fabrics and blind samples straight to your home in Malappuram, measure your windows, and handle complete fitting.',
     townsCovered: [
       'Malappuram Town',
       'Manjeri',
@@ -41,58 +41,58 @@ export const REGION_GUIDES: RegionGuide[] = [
       'Kondotty',
       'Nilambur',
     ],
-    localContextHeading: 'Tailored for Malappuram’s Contemporary Homes & Double-Height Foyers',
+    localContextHeading: 'Made for Modern Malappuram Homes & Tall Staircase Windows',
     localContextParagraphs: [
-      'Modern residences across Malappuram frequently feature generous staircase foyers, tall living-room glazing, and recessed LED ceiling coves. Ready-made curtains rarely fit these architectural drops cleanly.',
-      'During our doorstep visit, we match drape fabrics, sheer opacity, and blind finishes directly against your interior wall paint, flooring, and warm evening lighting—ensuring proportions look intentional before stitching begins.',
+      'Many new homes in Malappuram have tall staircase windows, wide living rooms, and ceiling-cove lights. Ready-made shop curtains rarely fit these sizes cleanly.',
+      'During our home visit, we check fabric colours right beside your wall paint, floor tiles, and room lighting. Then we stitch and fit everything to your exact window size.',
     ],
     recommendedSystems: [
       {
-        title: 'Double-Height & Cove-Track Curtains',
-        reason: 'Seamless tall-drop tailoring with concealed ceiling tracks for living rooms and staircase lobbies.',
+        title: 'Custom Curtains & Double-Height Drapes',
+        reason: 'Neat ceiling-track curtains tailored for tall staircase windows and living halls.',
         href: '/products/curtains',
       },
       {
         title: 'Woodgrain Zebra Blinds',
-        reason: 'Complements warm teak doors and cabinetry while filtering intense afternoon sun.',
+        reason: 'Matches warm wooden doors while blocking harsh afternoon sun.',
         href: '/products/zebra-blinds',
       },
       {
         title: 'Tailored Roman Blinds',
-        reason: 'Clean recessed-frame fit for bedside and staircase landing windows.',
+        reason: 'Clean fabric folds that fit neatly above beds and on staircase landings.',
         href: '/products/roman-blinds',
       },
     ],
     faqs: [
       {
-        question: 'Do you have a physical showroom in Malappuram?',
+        question: 'Do you have a showroom in Malappuram?',
         answer:
-          'Vibrant Decor operates 100% online. Instead of a showroom, our specialist brings fabric books and blind sample cards directly to your home anywhere in Malappuram district.',
+          'We work 100% online. Instead of a showroom, we bring fabric books and blind sample cards directly to your home anywhere in Malappuram district.',
       },
       {
-        question: 'How do I book a window measurement visit in Malappuram?',
+        question: 'How do I book a home visit in Malappuram?',
         answer:
-          'Message us on WhatsApp at +91 89435 85755 with your town name and window photos or approximate count. We coordinate a convenient doorstep slot for sample review and precise measurement.',
+          'Message us on WhatsApp at +91 89435 85755 or send an Instagram DM to @vibrant__decor with your town name and window photos. We will arrange a convenient visit time.',
       },
       {
-        question: 'Can you tailor curtains for double-height staircase windows?',
+        question: 'Can you stitch curtains for double-height staircase windows?',
         answer:
-          'Yes. We measure tall staircase walls and ceiling-recessed tracks on-site so your drapes hang evenly from ceiling cove to floor level.',
+          'Yes. We measure tall staircase walls and ceiling heights on-site so your curtains hang evenly from top to floor.',
       },
     ],
     whatsappMessage:
-      'Hello Vibrant Decor, I am looking for curtains/blinds in Malappuram. Please share consultation availability.',
+      'Hello Vibrant Decor, I am looking for curtains or blinds in Malappuram. Please share visit details.',
   },
   {
     slug: 'kozhikode',
     name: 'Kozhikode',
     seoTitle: 'Custom Curtains, Zebra & Roller Blinds in Kozhikode | Vibrant Decor',
     seoDescription:
-      'Doorstep sample consultation and installation for curtains, zebra blinds, roman blinds, and roller blinds in Kozhikode (Calicut), Koduvally, Koyilandy, and Feroke.',
-    heroEyebrow: 'Service Region · Kozhikode District',
-    heroTitle: 'Curtains & Window Blinds Styled in Your Kozhikode Home',
+      'Home sample visits and fitting for curtains, zebra blinds, roman blinds, roller blinds, venetian blinds, and pleated blinds in Kozhikode, Koduvally, Koyilandy, and Feroke.',
+    heroEyebrow: 'Service Area · Kozhikode District',
+    heroTitle: 'Curtains & Window Blinds Fitted in Your Kozhikode Home',
     heroSummary:
-      'Avoid Calicut showroom traffic and parking hassles. Preview curated curtain textures and blind swatches directly beside your windows anywhere in Kozhikode district.',
+      'Skip city traffic and parking trouble. Check real curtain fabrics and blind samples right beside your windows anywhere in Kozhikode district.',
     townsCovered: [
       'Kozhikode City',
       'Thondayad & Chevayur',
@@ -102,58 +102,58 @@ export const REGION_GUIDES: RegionGuide[] = [
       'Ramanattukara',
       'Vadakara',
     ],
-    localContextHeading: 'Coastal Light, Afternoon Glare & Effortless Everyday Maintenance',
+    localContextHeading: 'Smart Choices for Strong Sun, Sea Breeze & Monsoon Humidity',
     localContextParagraphs: [
-      'From coastal apartments near Calicut beach to contemporary villas around Thondayad, Koduvally, and Feroke, Kozhikode interiors balance bright tropical glare with humid monsoon air.',
-      'Our doorstep consultation helps you pair breathable daytime sheers with effective blackout layers or easy-wipe Zebra and Roller Blinds—testing real light transmission right at your window before you decide.',
+      'Homes and flats across Kozhikode deal with bright afternoon sun and humid monsoon air. Selecting the right fabric helps keep rooms cool and easy to clean.',
+      'During our home visit, we help you test how much light comes through sheer curtains, blackout fabrics, Zebra Blinds, and Roller Blinds right at your own windows.',
     ],
     recommendedSystems: [
       {
         title: 'Double-Layer Blackout & Sheer Curtains',
-        reason: 'Softens harsh coastal daylight while giving full bedroom privacy after dusk.',
+        reason: 'Gives soft daylight during the day and full bedroom privacy at night.',
         href: '/products/curtains',
       },
       {
         title: 'Sunscreen & Blackout Roller Blinds',
-        reason: 'Minimal, wipe-friendly shades ideal for west-facing balconies, kitchens, and home offices.',
+        reason: 'Easy-to-wipe blinds ideal for west-facing balconies, kitchens, and home offices.',
         href: '/products/roller-blinds',
       },
       {
         title: 'Zebra Blinds for Corner Windows',
-        reason: 'Precision dual-layer control for modern bedroom and dining glazing.',
+        reason: 'Simple day-to-night light control for bedrooms and dining areas.',
         href: '/products/zebra-blinds',
       },
     ],
     faqs: [
       {
-        question: 'Which areas of Kozhikode do you cover?',
+        question: 'Which areas of Kozhikode do you visit?',
         answer:
-          'We serve Kozhikode city as well as surrounding towns including Koduvally, Koyilandy, Feroke, Ramanattukara, and Vadakara via scheduled doorstep visits.',
+          'We serve Kozhikode city and nearby towns including Thondayad, Chevayur, Koduvally, Koyilandy, Feroke, Ramanattukara, and Vadakara.',
       },
       {
-        question: 'Why choose an online doorstep consultation instead of visiting a shop in Calicut?',
+        question: 'Why check samples at home instead of a shop?',
         answer:
-          'Fabric shades look completely different under showroom spotlights versus your own room’s daylight and cove LEDs. Seeing samples against your actual wall paint saves time and prevents colour mismatches.',
+          'Shop lights make colours look different. Checking fabrics beside your own walls and sunlight helps you pick the exact shade you want.',
       },
       {
-        question: 'Do you handle both measurement and final installation?',
+        question: 'Do you handle both measurement and fitting?',
         answer:
-          'Yes. Every order includes on-site window measurement, custom fabrication, hardware supply, and clean final installation.',
+          'Yes. Every order includes window measurement at your home, custom stitching or making, and clean final fitting.',
       },
     ],
     whatsappMessage:
-      'Hello Vibrant Decor, I am looking for curtains/blinds in Kozhikode. Please share consultation availability.',
+      'Hello Vibrant Decor, I am looking for curtains or blinds in Kozhikode. Please share visit details.',
   },
   {
     slug: 'wayanad',
     name: 'Wayanad',
     seoTitle: 'Curtains, Roman & Zebra Blinds in Wayanad | Vibrant Decor',
     seoDescription:
-      '100% online doorstep consultation for custom curtains, roman blinds, zebra blinds, and roller blinds in Wayanad — Kalpetta, Sulthan Bathery, Mananthavady, and Vythiri.',
-    heroEyebrow: 'Service Region · Wayanad District',
-    heroTitle: 'Warm Drapery & Tailored Window Blinds for Wayanad Homes',
+      '100% online home visit for custom curtains, roman blinds, zebra blinds, roller blinds, venetian blinds, and pleated blinds in Wayanad — Kalpetta, Sulthan Bathery, Mananthavady, and Vythiri.',
+    heroEyebrow: 'Service Area · Wayanad District',
+    heroTitle: 'Warm Curtains & Custom Window Blinds for Wayanad Homes',
     heroSummary:
-      'From private hill residences to boutique homestays across Kalpetta, Sulthan Bathery, and Mananthavady, Vibrant Decor brings sample books and precision installation to Wayanad.',
+      'Whether it is a family home or a holiday stay in Kalpetta, Sulthan Bathery, or Mananthavady, we bring fabric samples and neat fitting straight to Wayanad.',
     townsCovered: [
       'Kalpetta',
       'Sulthan Bathery',
@@ -163,47 +163,47 @@ export const REGION_GUIDES: RegionGuide[] = [
       'Pulpally',
       'Meenangadi',
     ],
-    localContextHeading: 'Designed for Misty Mornings, Villa Views & Cozy Bedroom Warmth',
+    localContextHeading: 'Built for Misty Mornings, Heavy Rain & Cosy Rooms',
     localContextParagraphs: [
-      'Wayanad’s cooler highland climate and heavy monsoon rains call for window treatments that preserve scenic views during misty mornings while adding cosy acoustic and visual warmth at night.',
-      'Instead of transporting fragile swatches back and forth down the ghat road, Vibrant Decor coordinates doorstep visits across Wayanad so homeowners and hospitality hosts can select fabrics in natural mountain light.',
+      'Wayanad’s cool hills and heavy monsoon rains call for curtains and blinds that let you enjoy misty green views by morning and keep bedrooms warm and private at night.',
+      'Instead of travelling down the ghat road to visit stores, let us bring the sample books to you in Wayanad so you can choose comfortably in your own home light.',
     ],
     recommendedSystems: [
       {
-        title: 'Roman Blinds for Bedrooms & Cabins',
-        reason: 'Tactile woven panels add warmth inside wooden and recessed masonry window frames.',
+        title: 'Roman Blinds for Bedrooms & Stays',
+        reason: 'Soft woven fabric panels that look warm inside wooden and wall frames.',
         href: '/products/roman-blinds',
       },
       {
-        title: 'Sheer & Heavy Drape Layering',
-        reason: 'Frames lush outdoor greenery softly by day and seals in bedroom privacy at night.',
+        title: 'Sheer & Heavy Curtain Layering',
+        reason: 'Lets in soft morning mist light and keeps bedrooms private after dark.',
         href: '/products/curtains',
       },
       {
         title: 'Easy-Clean Zebra & Roller Blinds',
-        reason: 'Low-maintenance window shading suited to humid rainy seasons and guest rooms.',
+        reason: 'Low-maintenance blinds that wipe clean easily during rainy months.',
         href: '/products/zebra-blinds',
       },
     ],
     faqs: [
       {
-        question: 'Does Vibrant Decor travel across Wayanad for measurements and fitting?',
+        question: 'Do you travel across Wayanad for measurements and fitting?',
         answer:
-          'Yes. We schedule doorstep visits across Kalpetta, Sulthan Bathery, Mananthavady, Vythiri, Meppadi, and nearby towns for both private homes and boutique stays.',
+          'Yes. We schedule home visits across Kalpetta, Sulthan Bathery, Mananthavady, Vythiri, Meppadi, and nearby towns for homes and homestays.',
       },
       {
-        question: 'What blinds work best for Wayanad’s monsoon humidity?',
+        question: 'Which blinds work best for Wayanad’s rainy weather?',
         answer:
-          'Coated polyester Zebra Blinds and Roller Blinds wipe clean easily and hold their alignment well, while lined drapes and Roman Blinds add inviting warmth to bedrooms.',
+          'Zebra Blinds, Roller Blinds, and Aluminium Venetian Blinds wipe clean easily in humid weather, while lined curtains and Roman Blinds keep bedrooms cosy.',
       },
       {
-        question: 'How can I start an enquiry from Wayanad?',
+        question: 'How do I start an enquiry from Wayanad?',
         answer:
-          'Tap our WhatsApp button or send a quick message to +91 89435 85755 with your location in Wayanad and the rooms you are furnishing.',
+          'Send a WhatsApp message to +91 89435 85755 or an Instagram DM to @vibrant__decor with your town name and the rooms you want to cover.',
       },
     ],
     whatsappMessage:
-      'Hello Vibrant Decor, I am looking for curtains/blinds in Wayanad. Please share consultation availability.',
+      'Hello Vibrant Decor, I am looking for curtains or blinds in Wayanad. Please share visit details.',
   },
 ];
 

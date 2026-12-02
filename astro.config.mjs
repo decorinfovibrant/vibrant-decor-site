@@ -4,7 +4,17 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://vibrantdecor.online',
   output: 'static',
-  integrations: [sitemap()],
+  devToolbar: {
+    enabled: false,
+  },
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        !page.endsWith('/malappuram/') &&
+        !page.endsWith('/kozhikode/') &&
+        !page.endsWith('/wayanad/'),
+    }),
+  ],
   build: {
     inlineStylesheets: 'auto',
   },

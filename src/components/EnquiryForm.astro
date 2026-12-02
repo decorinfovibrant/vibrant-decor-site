@@ -31,19 +31,20 @@ const { defaultRegion = '' } = Astro.props;
     </div>
 
     <div class="field">
-      <label for="inq-district">District / Region <span aria-hidden="true">*</span></label>
-      <select id="inq-district" name="district" required>
-        <option value="" disabled selected={!defaultRegion}>Select your district</option>
-        <option value="Malappuram" selected={defaultRegion === 'Malappuram'}>Malappuram</option>
-        <option value="Kozhikode" selected={defaultRegion === 'Kozhikode'}>Kozhikode</option>
-        <option value="Wayanad" selected={defaultRegion === 'Wayanad'}>Wayanad</option>
+      <label for="inq-property">Home / Space Type <span aria-hidden="true">*</span></label>
+      <select id="inq-property" name="property" required>
+        <option value="" disabled selected>Select space type</option>
+        <option value="New Home">New Home</option>
+        <option value="Existing Home">Existing Home</option>
+        <option value="Apartment / Flat">Apartment / Flat</option>
+        <option value="Office / Commercial">Office / Commercial</option>
       </select>
     </div>
   </div>
 
   <div class="form-row">
     <div class="field">
-      <label for="inq-town">Town / Locality <span aria-hidden="true">*</span></label>
+      <label for="inq-town">Place / Locality <span aria-hidden="true">*</span></label>
       <input
         id="inq-town"
         name="town"
@@ -51,33 +52,34 @@ const { defaultRegion = '' } = Astro.props;
         required
         minlength="2"
         maxlength="80"
-        placeholder="e.g., Manjeri, Koduvally, Kalpetta"
+        value={defaultRegion}
+        placeholder="Enter your town or locality"
       />
     </div>
 
     <div class="field">
-      <label for="inq-category">Product Interest <span aria-hidden="true">*</span></label>
+      <label for="inq-category">What Do You Need? <span aria-hidden="true">*</span></label>
       <select id="inq-category" name="category" required>
-        <option value="" disabled selected>Choose a product category</option>
+        <option value="" disabled selected>Choose a product</option>
         <option value="Custom Curtains & Sheers">Custom Curtains &amp; Sheers</option>
         <option value="Roman Blinds">Roman Blinds</option>
         <option value="Zebra Blinds">Zebra Blinds</option>
         <option value="Roller Blinds">Roller Blinds</option>
         <option value="Venetian Blinds">Venetian Blinds</option>
         <option value="Pleated Blinds">Pleated Blinds</option>
-        <option value="Full Home Curtains & Blinds">Full Home (Curtains + Blinds)</option>
+        <option value="Full Home (Curtains + Blinds)">Full Home (Curtains + Blinds)</option>
       </select>
     </div>
   </div>
 
   <div class="field">
-    <label for="inq-notes">Window Details or Preferred Time (Optional)</label>
+    <label for="inq-notes">Window Details or Preferred Day (Optional)</label>
     <textarea
       id="inq-notes"
       name="notes"
       rows="3"
       maxlength="500"
-      placeholder="Mention approximate number of windows, room type (living room, bedroom, staircase), or preferred consultation day."
+      placeholder="Tell us how many windows you have, which rooms, or when you want us to visit."
     ></textarea>
   </div>
 
@@ -89,7 +91,7 @@ const { defaultRegion = '' } = Astro.props;
       Send Enquiry on WhatsApp
     </button>
     <span class="form-privacy-note">
-      No unnecessary data stored on our server—your message opens directly in WhatsApp ({SITE.whatsappDisplay}).
+      Nothing is saved on this website—your details open straight in WhatsApp ({SITE.whatsappDisplay}).
     </span>
   </div>
 </form>
@@ -117,22 +119,23 @@ const { defaultRegion = '' } = Astro.props;
       }
 
       const name = String(data.get('name') || '').trim();
-      const district = String(data.get('district') || '').trim();
+      const property = String(data.get('property') || '').trim();
       const town = String(data.get('town') || '').trim();
       const category = String(data.get('category') || '').trim();
       const notes = String(data.get('notes') || '').trim();
 
-      if (name.length < 2 || !district || town.length < 2 || !category) {
-        errorEl.textContent = 'Please fill in your name, district, town/locality, and product interest.';
+      if (name.length < 2 || !property || town.length < 2 || !category) {
+        errorEl.textContent = 'Please enter your name, space type, place/locality, and product choice.';
         errorEl.hidden = false;
         return;
       }
 
       const lines = [
-        `Hello Vibrant Decor, I would like to book a doorstep consultation.`,
+        `Hello Vibrant Decor, I would like to book a home visit and request a quote.`,
         `Name: ${name}`,
-        `Location: ${town}, ${district}`,
-        `Interest: ${category}`,
+        `Space: ${property}`,
+        `Location: ${town}`,
+        `Product: ${category}`,
       ];
       if (notes) {
         lines.push(`Details: ${notes}`);
@@ -143,11 +146,11 @@ const { defaultRegion = '' } = Astro.props;
       if (typeof window.vibrantTrack === 'function') {
         window.vibrantTrack('contact_form_submit', {
           category,
-          district,
+          property,
         });
       }
 
-      statusEl.innerHTML = `Opening WhatsApp with your enquiry details. If it does not open automatically, <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;">tap here to open WhatsApp</a>.`;
+      statusEl.innerHTML = `Opening WhatsApp with your message. If it does not open, <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;">tap here to open WhatsApp</a>.`;
       statusEl.hidden = false;
 
       window.open(waUrl, '_blank', 'noopener,noreferrer');

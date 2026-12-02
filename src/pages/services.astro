@@ -5,46 +5,37 @@ import { CONFIRMED_SERVICES, SITE, buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } 
 const workflowSteps = [
   {
     step: '01',
-    title: 'Share Room Photos on WhatsApp',
-    detail: 'Send pictures or rough window sizes from Malappuram, Kozhikode, or Wayanad for instant consultation.',
+    title: 'Message Us on WhatsApp or Instagram',
+    detail: 'Send a photo of your windows and rough sizes for quick advice and consultation.',
   },
   {
     step: '02',
-    title: 'Curated Selection & Swatches',
-    detail: 'Review blind mechanisms and curtain fabrics chosen specifically for your sunlight and wall colours.',
+    title: 'Home Visit & Sample Review',
+    detail: 'We bring fabric books and blind samples to your home so you see them in your own room light.',
   },
   {
     step: '03',
-    title: 'Customisation & Clear Quotation',
-    detail: 'Confirm exact sizing, pleat or track styles, and receive an itemised quote before fabrication starts.',
+    title: 'Measurement & Clear Quote',
+    detail: 'We measure every window accurately and send a clear itemised quote before stitching begins.',
   },
   {
     step: '04',
-    title: 'Precision Fitting & Handover',
-    detail: 'Clean, level mounting of ceiling tracks, cassettes, and tailored drapes.',
+    title: 'Neat Fitting at Your Home',
+    detail: 'We fit all tracks, blinds, and curtains cleanly and check that everything opens smoothly.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Our Services | Consultation, Customisation & Quotations | Vibrant Decor"
-  description="Explore Vibrant Decor's 100% online window-furnishing services: product consultation, selection assistance, customisation, design guidance, and quotation assistance across Kerala."
-  breadcrumbs={[
-    { name: 'Home', url: '/' },
-    { name: 'Services', url: '/services' },
-  ]}
+  title="Our Services | Home Consultation, Custom Sizing & Fitting | Vibrant Decor"
+  description="See how Vibrant Decor works: 100% online consultation, home sample visits, custom curtain stitching, blind fitting, and clear quotes."
 >
   <section class="section section--linen">
     <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Services</span>
-      </nav>
-      <span class="eyebrow">End-to-End Online Assistance</span>
+      <span class="eyebrow">100% Online · Home Visit Service</span>
       <h1>Our Services</h1>
       <p class="lead" style="max-width:680px;margin-top:0.85rem;">
-        Every window project is guided personally from initial fabric selection to custom tailoring and transparent quotation—designed for a smooth 100% online experience across Malappuram, Kozhikode, and Wayanad.
+        From helping you pick the right blind or curtain to measuring, stitching, and neat fitting—we guide you at every step right at your home.
       </p>
     </div>
   </section>
@@ -66,8 +57,8 @@ const workflowSteps = [
   <section class="section section--ivory">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">How We Work</span>
-        <h2>From First Enquiry to Finished Installation</h2>
+        <span class="eyebrow">Step by Step</span>
+        <h2>How Our Home Service Works</h2>
       </div>
       <div class="grid-4">
         {workflowSteps.map((s) => (
@@ -84,20 +75,32 @@ const workflowSteps = [
   <section class="section section--dark">
     <div class="container svc-cta">
       <div>
-        <span class="eyebrow">Direct Assistance</span>
-        <h2>Need Help Choosing Between Curtains &amp; Blinds?</h2>
-        <p class="lead">Message us on WhatsApp at {SITE.whatsappDisplay} for personal product selection and quotation guidance.</p>
+        <span class="eyebrow">Ask Us Anything</span>
+        <h2>Need Help Choosing Curtains or Blinds?</h2>
+        <p class="lead">Message us on WhatsApp ({SITE.whatsappDisplay}) or Instagram DM ({SITE.instagramHandle}) for friendly advice and a custom quote.</p>
       </div>
-      <a
-        href={buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn--whatsapp"
-        data-track="whatsapp_click"
-        data-track-label="services_page_whatsapp"
-      >
-        Start Consultation on WhatsApp
-      </a>
+      <div class="svc-cta__actions">
+        <a
+          href={buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--whatsapp"
+          data-track="whatsapp_click"
+          data-track-label="services_page_whatsapp"
+        >
+          Message on WhatsApp
+        </a>
+        <a
+          href={SITE.instagramDmUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--ghost-light"
+          data-track="instagram_click"
+          data-track-label="services_page_instagram"
+        >
+          Instagram DM
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -196,6 +199,12 @@ const workflowSteps = [
   }
 
   .svc-cta .lead {
-    max-width: 640px;
+    max-width: 620px;
+  }
+
+  .svc-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 </style>

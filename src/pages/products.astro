@@ -4,27 +4,45 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BlindSystemIllustration from '../components/BlindSystemIllustration.astro';
 import { PRODUCT_CATEGORIES } from '../data/products';
 import { buildWhatsAppUrl, SITE } from '../data/site';
+
+const quickRoomGuide = [
+  {
+    room: 'Living Room & Tall Staircase',
+    pick: 'Custom Curtains',
+    why: 'Adds soft warmth and fits wide walls or double-height ceilings neatly.',
+    href: '/products/curtains',
+  },
+  {
+    room: 'Bedrooms & Dining Rooms',
+    pick: 'Zebra Blinds or Roman Blinds',
+    why: 'Easy day-to-night privacy without taking up floor space.',
+    href: '/products/zebra-blinds',
+  },
+  {
+    room: 'Kitchen, Office & Balcony',
+    pick: 'Roller Blinds or Venetian Blinds',
+    why: 'Blocks harsh glare, handles moisture, and wipes clean in seconds.',
+    href: '/products/roller-blinds',
+  },
+  {
+    room: 'Narrow Frames & Glass Doors',
+    pick: 'Pleated Blinds',
+    why: 'Ultra-slim zigzag fold fits shallow window gaps cleanly.',
+    href: '/products/pleated-blinds',
+  },
+];
 ---
 
 <BaseLayout
-  title="Curtains, Roman, Roller, Zebra, Venetian & Pleated Blinds | Vibrant Decor"
-  description="Explore made-to-measure curtains, roman blinds, zebra blinds, roller blinds, venetian blinds, and pleated blinds by Vibrant Decor across Malappuram, Kozhikode, and Wayanad."
-  breadcrumbs={[
-    { name: 'Home', url: '/' },
-    { name: 'Products', url: '/products' },
-  ]}
+  title="Curtains & Window Blinds | Roller, Zebra, Roman, Venetian & Pleated | Vibrant Decor"
+  description="Explore all six window styles from Vibrant Decor: Custom Curtains, Roman Blinds, Zebra Blinds, Roller Blinds, Venetian Blinds, and Pleated Blinds. Contact for price and home visits."
 >
   <section class="page-hero section section--linen">
     <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Products</span>
-      </nav>
-      <span class="eyebrow">Six Custom Window Systems</span>
-      <h1>Curtains &amp; Window Blinds Crafted to Your Exact Measurements</h1>
+      <span class="eyebrow">All Six Window Collections</span>
+      <h1>Curtains &amp; Window Blinds Made for Your Windows</h1>
       <p class="lead">
-        Explore all six window-covering collections below or open any dedicated product page for features, benefits, FAQs, and room applications.
+        Not sure which blind or curtain suits your room? Open any product below to read what it is, how it works, customization options, and how to request a quote.
       </p>
 
       <nav class="category-pills" aria-label="Jump to product category">
@@ -54,25 +72,38 @@ import { buildWhatsAppUrl, SITE } from '../data/site';
               )}
             </a>
             <div class="catalog-card__body">
-              <span class="eyebrow">{cat.eyebrow}</span>
+              <div class="catalog-card__top">
+                <span class="eyebrow">{cat.eyebrow}</span>
+                <span class="price-badge">{cat.pricingLabel}</span>
+              </div>
               <h2><a href={`/products/${cat.slug}`}>{cat.name}</a></h2>
-              <p class="catalog-card__desc">{cat.summary}</p>
+              <p class="catalog-card__desc">{cat.whatItIs}</p>
               <ul class="catalog-card__highlights">
                 {cat.highlights.slice(0, 2).map((h) => <li>{h}</li>)}
               </ul>
+              <a href={`/products/${cat.slug}`} class="text-link">
+                See how it works &amp; options &rarr;
+              </a>
               <div class="catalog-card__actions">
-                <a href={`/products/${cat.slug}`} class="btn btn--primary btn--sm">
-                  View Details
-                </a>
                 <a
                   href={buildWhatsAppUrl(cat.whatsappMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn--whatsapp btn--sm"
                   data-track="product_enquiry"
-                  data-track-label={`products_grid_${cat.slug}`}
+                  data-track-label={`products_grid_wa_${cat.slug}`}
                 >
-                  WhatsApp Enquiry
+                  WhatsApp
+                </a>
+                <a
+                  href={SITE.instagramDmUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--instagram btn--sm"
+                  data-track="instagram_click"
+                  data-track-label={`products_grid_ig_${cat.slug}`}
+                >
+                  Instagram DM
                 </a>
               </div>
             </div>
@@ -82,25 +113,60 @@ import { buildWhatsAppUrl, SITE } from '../data/site';
     </div>
   </section>
 
+  <!-- BEGINNER-FRIENDLY ROOM GUIDE -->
+  <section class="section section--linen">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Simple Buying Guide</span>
+        <h2>Which Option Fits Each Room Best?</h2>
+        <p class="lead">
+          First time buying window blinds? Use this quick guide to narrow down your choice.
+        </p>
+      </div>
+      <div class="grid-4">
+        {quickRoomGuide.map((item) => (
+          <a href={item.href} class="guide-card">
+            <span class="guide-card__room">{item.room}</span>
+            <h3>{item.pick}</h3>
+            <p>{item.why}</p>
+            <span class="text-link">Learn more &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="section section--dark">
     <div class="container products-note">
       <div>
-        <span class="eyebrow">100% Online · Custom Quotations</span>
-        <h2>Made-to-Measure Quotes After Window Review</h2>
+        <span class="eyebrow">Custom Pricing · Request a Quote</span>
+        <h2>Clear Pricing Based on Your Window Size</h2>
         <p class="lead">
-          Share your window photos or request a doorstep visit across Malappuram, Kozhikode, or Wayanad for accurate swatch guidance and an itemised WhatsApp quotation.
+          Every curtain and blind is custom-made for your window. Send your window photos on WhatsApp or Instagram DM to get a clear quote.
         </p>
       </div>
-      <a
-        href={buildWhatsAppUrl(`Hello Vibrant Decor, please help me choose the right curtains and blinds for my home.`)}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn--whatsapp"
-        data-track="whatsapp_click"
-        data-track-label="products_bottom_whatsapp"
-      >
-        Request Shade Cards ({SITE.whatsappDisplay})
-      </a>
+      <div class="products-note__actions">
+        <a
+          href={buildWhatsAppUrl('Hello Vibrant Decor, please help me choose curtains/blinds and share a price quote.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--whatsapp"
+          data-track="whatsapp_click"
+          data-track-label="products_bottom_whatsapp"
+        >
+          Request Quote on WhatsApp
+        </a>
+        <a
+          href={SITE.instagramDmUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--ghost-light"
+          data-track="instagram_click"
+          data-track-label="products_bottom_instagram"
+        >
+          Instagram DM
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -167,8 +233,16 @@ import { buildWhatsAppUrl, SITE } from '../data/site';
     flex: 1;
   }
 
+  .catalog-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
   .catalog-card__body h2 {
-    font-size: 1.75rem;
+    font-size: 1.7rem;
   }
 
   .catalog-card__desc {
@@ -177,7 +251,7 @@ import { buildWhatsAppUrl, SITE } from '../data/site';
   }
 
   .catalog-card__highlights {
-    margin: 0.25rem 0 0.5rem;
+    margin: 0.15rem 0 0.35rem;
     padding-left: 1.1rem;
     display: flex;
     flex-direction: column;
@@ -187,12 +261,63 @@ import { buildWhatsAppUrl, SITE } from '../data/site';
     flex: 1;
   }
 
+  .text-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-charcoal);
+  }
+
+  .text-link:hover {
+    color: var(--accent-ochre-dark);
+    text-decoration: underline;
+  }
+
   .catalog-card__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
     padding-top: 0.9rem;
     border-top: 1px solid var(--border-hairline);
+  }
+
+  .catalog-card__actions .btn {
+    padding-inline: 0.65rem;
+    font-size: 0.82rem;
+  }
+
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.4rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-hairline);
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  }
+
+  .guide-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-ochre);
+    box-shadow: var(--shadow-card);
+  }
+
+  .guide-card__room {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-ochre-dark);
+  }
+
+  .guide-card h3 {
+    font-size: 1.35rem;
+  }
+
+  .guide-card p {
+    font-size: 0.89rem;
+    color: var(--ink-muted);
+    flex: 1;
   }
 
   .products-note {
@@ -209,6 +334,12 @@ import { buildWhatsAppUrl, SITE } from '../data/site';
   }
 
   .products-note .lead {
-    max-width: 660px;
+    max-width: 640px;
+  }
+
+  .products-note__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 </style>

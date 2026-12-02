@@ -10,22 +10,22 @@ import romanCaramelMint from '../assets/images/roman-blind-caramel-mint-room.web
 const previewTiles = [
   {
     src: curtainsDoubleHeight,
-    alt: 'Double-height pleated ochre curtains featured on Vibrant Decor Instagram',
-    tag: 'Drapery',
+    alt: 'Tall pleated gold-ochre curtains featured on Vibrant Decor Instagram',
+    tag: 'Curtains',
   },
   {
     src: zebraSunlit,
-    alt: 'Sunlit walnut Zebra Blind installation featured on Vibrant Decor Instagram',
+    alt: 'Walnut Zebra Blind installed in a wooden window frame',
     tag: 'Zebra Blinds',
   },
   {
     src: curtainsSlateSheer,
-    alt: 'Slate-grey and cream sheer curtains under ceiling cove LED',
+    alt: 'Grey curtains and cream sheer layer in a bedroom',
     tag: 'Sheer Layer',
   },
   {
     src: romanCaramelMint,
-    alt: 'Caramel tailored Roman Blind in modern bedroom',
+    alt: 'Caramel Roman Blind fitted cleanly in a bedroom window',
     tag: 'Roman Blinds',
   },
 ];
@@ -35,28 +35,28 @@ const previewTiles = [
   <div class="container">
     <div class="ig-banner">
       <div class="ig-banner__copy">
-        <span class="eyebrow">Instagram Showcase · {SITE.instagramHandle}</span>
-        <h2>Recent Installations &amp; Material Reels</h2>
+        <span class="eyebrow">Instagram · {SITE.instagramHandle}</span>
+        <h2>See Our Latest Home Fittings &amp; Reels</h2>
         <p class="lead">
-          Follow our latest curtain and blind installations across Malappuram, Kozhikode, and Wayanad on Instagram—or message us there directly with screenshots of rooms you love.
+          Follow our daily curtain and blind installations across Kerala homes. You can also send us a DM on Instagram with photos of your windows for quick advice and pricing.
         </p>
         <div class="ig-banner__actions">
           <a
-            href={SITE.instagramUrl}
+            href={SITE.instagramDmUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn--primary"
             data-track="instagram_click"
-            data-track-label="instagram_showcase_follow"
+            data-track-label="instagram_showcase_dm"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="2" y="2" width="20" height="20" rx="5" />
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
             </svg>
-            Follow {SITE.instagramHandle}
+            Instagram DM ({SITE.instagramHandle})
           </a>
-          <a href="/gallery" class="btn btn--secondary">View Full Work Gallery</a>
+          <a href="/our-work" class="btn btn--secondary">View Our Work</a>
         </div>
       </div>
 

@@ -271,6 +271,31 @@ p {
   font-size: 0.86rem;
 }
 
+.btn--instagram {
+  background-color: var(--bg-white);
+  color: var(--ink-charcoal);
+  border-color: var(--border-strong);
+}
+
+.btn--instagram:hover {
+  background-color: var(--bg-linen);
+  border-color: var(--ink-charcoal);
+}
+
+.price-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-ochre-soft);
+  border: 1px solid rgba(156, 118, 62, 0.28);
+  color: var(--accent-ochre-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
 /* Badges & Chips */
 .chip {
   display: inline-flex;
@@ -338,22 +363,6 @@ p {
   .grid-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-}
-
-/* Breadcrumbs */
-.breadcrumbs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.85rem;
-  color: var(--ink-subtle);
-  margin-bottom: 1.25rem;
-}
-
-.breadcrumbs a:hover {
-  color: var(--ink-charcoal);
-  text-decoration: underline;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,28 +2,28 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import { PRODUCT_CATEGORIES } from '../data/products';
-import { REGION_LINKS, SITE, buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from '../data/site';
+import { SITE, buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from '../data/site';
 
 const supportFaqs = [
   {
-    question: 'Does Vibrant Decor have a physical showroom I need to visit?',
+    question: 'Do I need to visit a shop or showroom?',
     answer:
-      'No. Vibrant Decor operates 100% online. Instead of asking you to visit a store, we coordinate consultations on WhatsApp and bring curated fabric books and blind shade cards directly to your home across Malappuram, Kozhikode, and Wayanad.',
+      'No. Vibrant Decor works 100% online. Instead of asking you to travel to a shop, we bring fabric books and blind sample cards directly to your home.',
   },
   {
-    question: 'How do I request a quotation for curtains or blinds?',
+    question: 'How do I get a price quote for curtains or blinds?',
     answer:
-      'Send us a message on WhatsApp (+91 89435 85755) or submit the guided enquiry form on this page with your locality, room type, and window count. After reviewing samples and exact measurements, we share an itemised quote.',
+      'Send us a message on WhatsApp (+91 89435 85755), DM us on Instagram (@vibrant__decor), or fill out the form on this page. After checking your window sizes and selected fabric, we share a clear price quote.',
   },
   {
-    question: 'Can I enquire about a specific blind or curtain style directly?',
+    question: 'Can I ask about one specific blind or curtain?',
     answer:
-      'Yes. You can tap any product enquiry link below or visit the individual product page for Curtains, Roman Blinds, Roller Blinds, Zebra Blinds, Venetian Blinds, or Pleated Blinds to open WhatsApp with that product pre-filled.',
+      'Yes. You can tap WhatsApp or Instagram DM on any product card below, or open its product page to learn how it works before messaging us.',
   },
   {
-    question: 'Which districts in Kerala do you serve?',
+    question: 'Do you handle both measurement and fitting?',
     answer:
-      'We serve Malappuram, Kozhikode, and Wayanad districts through scheduled doorstep sample visits and installations.',
+      'Yes. We bring samples to your home, measure all windows accurately, and handle complete fitting after stitching or making.',
   },
 ];
 
@@ -42,25 +42,16 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="Customer Support & Contact | Vibrant Decor WhatsApp & Instagram"
-  description="Connect with Vibrant Decor on WhatsApp (+91 89435 85755) or Instagram (@vibrant__decor) for 100% online window-furnishing consultations, product enquiries, and support FAQs."
-  breadcrumbs={[
-    { name: 'Home', url: '/' },
-    { name: 'Contact', url: '/contact' },
-  ]}
+  title="Contact Vibrant Decor | WhatsApp & Instagram Support"
+  description="Message Vibrant Decor on WhatsApp (+91 89435 85755) or Instagram DM (@vibrant__decor) for home sample visits, product advice, and custom quotes."
   extraSchema={faqSchema}
 >
   <section class="section section--linen">
     <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Contact</span>
-      </nav>
-      <span class="eyebrow">Customer Support · 100% Online</span>
+      <span class="eyebrow">100% Online Support</span>
       <h1>Contact Vibrant Decor</h1>
       <p class="lead" style="max-width:680px;margin-top:0.85rem;">
-        Reach our team directly on WhatsApp or Instagram, explore product-specific enquiries below, or complete the guided enquiry form to book your doorstep consultation.
+        Have questions about curtains, blinds, or pricing? Message us directly on WhatsApp or Instagram DM, or fill in the simple form below to book a home visit.
       </p>
     </div>
   </section>
@@ -69,10 +60,10 @@ const faqSchema = {
     <div class="container contact-grid">
       <div class="contact-channels">
         <div class="channel-card">
-          <span class="eyebrow">WhatsApp Support</span>
-          <h2>Direct WhatsApp Concierge</h2>
+          <span class="eyebrow">WhatsApp</span>
+          <h2>Chat With Us on WhatsApp</h2>
           <p>
-            Share room photos, window dimensions, or questions about fabrics, customisation, and quotations directly with our team.
+            Send photos of your windows, rough sizes, or questions about fabrics and pricing. We reply directly—no call centres.
           </p>
           <p class="channel-handle">{SITE.whatsappDisplay}</p>
           <a
@@ -88,42 +79,49 @@ const faqSchema = {
         </div>
 
         <div class="channel-card">
-          <span class="eyebrow">Instagram Integration</span>
+          <span class="eyebrow">Instagram DM</span>
           <h2>Follow &amp; DM on Instagram</h2>
           <p>
-            Browse installation reels, send screenshots of curtains or blinds you like, and message us directly via Instagram.
+            See our latest home installations, share screenshots of styles you like, and message us directly on Instagram.
           </p>
           <p class="channel-handle">{SITE.instagramHandle}</p>
-          <a
-            href={SITE.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--secondary"
-            data-track="instagram_click"
-            data-track-label="contact_page_instagram"
-          >
-            Open Instagram Profile
-          </a>
+          <div class="channel-btns">
+            <a
+              href={SITE.instagramDmUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary"
+              data-track="instagram_click"
+              data-track-label="contact_page_instagram_dm"
+            >
+              Send Instagram DM
+            </a>
+            <a
+              href={SITE.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--secondary"
+              data-track="instagram_click"
+              data-track-label="contact_page_instagram"
+            >
+              View Profile
+            </a>
+          </div>
         </div>
 
         <div class="service-box">
-          <h3>Service Coverage (Online &amp; Doorstep Only)</h3>
+          <h3>Home Sample Visit Service</h3>
           <p>
-            No physical retail shop or showroom visit needed. We coordinate doorstep consultations across:
+            No physical shop visit needed. We bring fabric books and blind sample cards straight to your home, measure every window, and handle fitting.
           </p>
-          <div class="region-chips">
-            {REGION_LINKS.map((r) => (
-              <a href={r.href} class="chip">{r.label}, Kerala &rarr;</a>
-            ))}
-          </div>
         </div>
       </div>
 
       <div class="card form-panel">
-        <span class="eyebrow">Contact Form</span>
-        <h2>Book a Doorstep Sample Visit</h2>
+        <span class="eyebrow">Quick Enquiry Form</span>
+        <h2>Book a Home Sample Visit</h2>
         <p class="form-intro">
-          Complete the quick details below and we will open WhatsApp with your structured enquiry ready to send.
+          Fill in your place and product choice below. It will open WhatsApp with your message ready to send.
         </p>
         <EnquiryForm />
       </div>
@@ -134,26 +132,44 @@ const faqSchema = {
   <section class="section section--ivory">
     <div class="container">
       <div class="section-header" style="margin-bottom:1.75rem;">
-        <span class="eyebrow">Product Enquiries</span>
-        <h2>Start a Product-Specific Enquiry on WhatsApp</h2>
+        <span class="eyebrow">Ask About a Product</span>
+        <h2>Request a Quote for Any Product</h2>
+        <p class="lead">
+          Choose the curtain or blind you want and reach us directly on WhatsApp or Instagram DM.
+        </p>
       </div>
       <div class="quick-products">
         {PRODUCT_CATEGORIES.map((p) => (
           <div class="quick-prod-card">
-            <div>
-              <h3><a href={`/products/${p.slug}`}>{p.name}</a></h3>
-              <p>{p.shortTitle}</p>
+            <div class="quick-prod-card__head">
+              <div>
+                <h3><a href={`/products/${p.slug}`}>{p.name}</a></h3>
+                <p>{p.shortTitle}</p>
+              </div>
+              <span class="price-badge">{p.pricingLabel}</span>
             </div>
-            <a
-              href={buildWhatsAppUrl(p.whatsappMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn--whatsapp btn--sm"
-              data-track="product_enquiry"
-              data-track-label={`contact_quick_${p.slug}`}
-            >
-              Enquire
-            </a>
+            <div class="quick-prod-card__actions">
+              <a
+                href={buildWhatsAppUrl(p.whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--whatsapp btn--sm"
+                data-track="product_enquiry"
+                data-track-label={`contact_quick_wa_${p.slug}`}
+              >
+                WhatsApp
+              </a>
+              <a
+                href={SITE.instagramDmUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--instagram btn--sm"
+                data-track="instagram_click"
+                data-track-label={`contact_quick_ig_${p.slug}`}
+              >
+                Instagram DM
+              </a>
+            </div>
           </div>
         ))}
       </div>
@@ -164,8 +180,8 @@ const faqSchema = {
   <section class="section section--white">
     <div class="container faq-wrap">
       <div class="section-header" style="margin-bottom:1.5rem;">
-        <span class="eyebrow">Frequently Asked Questions</span>
-        <h2>Support &amp; Consultation FAQs</h2>
+        <span class="eyebrow">Common Questions</span>
+        <h2>Support &amp; Home Visit FAQs</h2>
       </div>
       <div class="faq-list">
         {supportFaqs.map((faq) => (
@@ -231,6 +247,12 @@ const faqSchema = {
     color: var(--ink-charcoal) !important;
   }
 
+  .channel-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
   .region-chips {
     display: flex;
     flex-wrap: wrap;
@@ -265,7 +287,7 @@ const faqSchema = {
   .quick-products {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.9rem;
+    gap: 1rem;
   }
 
   @media (min-width: 640px) {
@@ -282,13 +304,21 @@ const faqSchema = {
 
   .quick-prod-card {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1.05rem 1.2rem;
+    padding: 1.2rem;
     border-radius: var(--radius-md);
     background-color: var(--bg-white);
     border: 1px solid var(--border-hairline);
+  }
+
+  .quick-prod-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
   }
 
   .quick-prod-card h3 {
@@ -301,8 +331,22 @@ const faqSchema = {
   }
 
   .quick-prod-card p {
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     color: var(--ink-subtle);
+    margin-top: 0.2rem;
+  }
+
+  .quick-prod-card__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .quick-prod-card__actions .btn {
+    padding-inline: 0.65rem;
+    font-size: 0.82rem;
   }
 
   .faq-wrap {

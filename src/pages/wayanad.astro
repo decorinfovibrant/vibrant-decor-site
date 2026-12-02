@@ -22,11 +22,8 @@ const faqSchema = {
 <BaseLayout
   title={region.seoTitle}
   description={region.seoDescription}
-  breadcrumbs={[
-    { name: 'Home', url: '/' },
-    { name: region.name, url: `/${region.slug}` },
-  ]}
   extraSchema={faqSchema}
+  noindex={true}
 >
   <RegionPageTemplate region={region} />
 </BaseLayout>
